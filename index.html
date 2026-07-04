@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unspun — The Neutral Brief</title>
+<style>
+  :root{
+    --navy:#101a2b;
+    --navy-light:#1c2b45;
+    --paper:#f7f5ef;
+    --paper-dim:#efece3;
+    --ink:#1a1a1a;
+    --ink-dim:#5b5b52;
+    --accent:#b3542a;
+    --accent-dark:#8f4020;
+    --line:#dcd8ca;
+    --green:#3d6b4f;
+    --red:#a63b3b;
+    --amber:#a67c1e;
+    --amber-dark:#8a6816;
+    --sans: "Helvetica Neue", Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;}
+  a{color:inherit;}
+
+  /* Sample banner */
+  .sample-banner{
+    background:var(--navy);color:#cfd6e4;text-align:center;
+    font-size:12px;letter-spacing:.06em;padding:6px 10px;
+    text-transform:uppercase;font-family:var(--sans);
+  }
+  .sample-banner b{color:#fff;}
+
+  /* Masthead */
+  header.masthead{
+    background:var(--paper);border-bottom:3px solid var(--navy);
+    padding:28px 20px 18px;text-align:center;
+  }
+  .masthead .kicker{
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent-dark);font-weight:700;margin-bottom:6px;
+  }
+  .masthead h1{
+    font-family:var(--serif);font-size:52px;margin:0;letter-spacing:-1px;
+    color:var(--navy);
+  }
+  .masthead h1 span{color:var(--accent);}
+  .masthead p.tagline{
+    font-family:var(--serif);font-style:italic;color:var(--ink-dim);
+    margin:8px 0 0;font-size:15px;
+  }
+
+  nav.topnav{
+    background:var(--navy);position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  nav.topnav .wrap{
+    max-width:1080px;margin:0 auto;display:flex;align-items:center;
+    justify-content:space-between;padding:0 20px;flex-wrap:wrap;
+  }
+  nav.topnav .links{display:flex;gap:2px;flex-wrap:wrap;}
+  nav.topnav a{
+    display:block;color:#cfd6e4;text-decoration:none;font-size:13px;
+    padding:14px 14px;letter-spacing:.03em;font-weight:600;
+    border-bottom:3px solid transparent;
+  }
+  nav.topnav a.active, nav.topnav a:hover{color:#fff;border-bottom-color:var(--accent);}
+  nav.topnav .count{color:#8b96ad;font-size:12px;padding:14px 4px;}
+
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* Controls */
+  .controls{
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+    margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line);
+  }
+  .search-box{flex:1;min-width:220px;position:relative;}
+  .search-box input{
+    width:100%;padding:10px 14px;border:1px solid var(--line);
+    background:#fff;font-size:14px;border-radius:2px;font-family:var(--sans);
+  }
+  .topic-pills{display:flex;gap:6px;flex-wrap:wrap;}
+  .pill{
+    border:1px solid var(--line);background:#fff;color:var(--ink-dim);
+    padding:6px 12px;font-size:12px;border-radius:20px;cursor:pointer;
+    font-weight:600;letter-spacing:.02em;transition:all .15s;
+  }
+  .pill:hover{border-color:var(--accent);color:var(--accent-dark);}
+  .pill.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  .section-label{
+    font-size:12px;text-transform:uppercase;letter-spacing:.14em;
+    color:var(--ink-dim);font-weight:700;margin:0 0 16px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-label::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* Cards */
+  .feed{display:flex;flex-direction:column;gap:16px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);
+    padding:22px 24px;transition:box-shadow .15s;
+  }
+  .card:hover{box-shadow:0 4px 18px rgba(16,26,43,.08);}
+  .card-meta{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--ink-dim);margin-bottom:10px;font-weight:700;
+  }
+  .eo-badge{
+    background:var(--navy);color:#fff;padding:3px 9px;border-radius:2px;
+    font-size:11px;letter-spacing:.03em;
+  }
+  .topic-tag{
+    background:var(--paper-dim);color:var(--accent-dark);padding:3px 9px;
+    border-radius:2px;border:1px solid var(--line);
+  }
+  .card h2{
+    font-family:var(--serif);font-size:24px;margin:0 0 10px;line-height:1.25;
+    color:var(--navy);
+  }
+  .card .dates{color:var(--ink-dim);font-size:12.5px;margin-bottom:12px;}
+  .card .summary{font-size:15px;color:var(--ink);margin-bottom:14px;}
+  .card .why{
+    background:var(--paper-dim);padding:12px 14px;border-radius:2px;
+    font-size:13.5px;margin-bottom:14px;border:1px solid var(--line);
+  }
+  .card .why b{color:var(--navy);}
+
+  .stance{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;
+  }
+  @media(max-width:600px){.stance{grid-template-columns:1fr;}}
+  .stance .col{padding:12px 14px;border-radius:2px;font-size:13px;}
+  .stance .supporters{background:#eef4ef;border-left:3px solid var(--green);}
+  .stance .critics{background:#f7eeee;border-left:3px solid var(--red);}
+  .stance .col-label{
+    font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.05em;
+    margin-bottom:6px;display:block;
+  }
+  .stance .supporters .col-label{color:var(--green);}
+  .stance .critics .col-label{color:var(--red);}
+
+  .card-footer{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+    gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  }
+  .footer-buttons{display:flex;gap:8px;flex-wrap:wrap;}
+  .toggle-btn{
+    background:none;border:1px solid var(--navy);color:var(--navy);
+    padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;
+    border-radius:2px;letter-spacing:.02em;
+  }
+  .toggle-btn:hover{background:var(--navy);color:#fff;}
+  .toggle-btn .arrow{font-size:10px;}
+  .status-btn.status-on-track{border-color:var(--green);color:var(--green);}
+  .status-btn.status-on-track:hover{background:var(--green);color:#fff;}
+  .status-btn.status-contested{border-color:var(--red);color:var(--red);}
+  .status-btn.status-contested:hover{background:var(--red);color:#fff;}
+  .status-btn.status-too-early{border-color:var(--amber);color:var(--amber-dark);}
+  .status-btn.status-too-early:hover{background:var(--amber);color:#fff;}
+  .source-link{font-size:12px;color:var(--accent-dark);text-decoration:none;font-weight:600;}
+  .source-link:hover{text-decoration:underline;}
+
+  .stance-wrap, .impl-wrap{display:none;}
+  .stance-wrap.open, .impl-wrap.open{display:block;}
+
+  .impl-box{
+    background:var(--paper-dim);border:1px solid var(--line);border-radius:2px;
+    padding:14px 16px;font-size:13.5px;
+  }
+  .impl-row{margin-bottom:10px;}
+  .impl-label{
+    display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+    font-weight:700;color:var(--ink-dim);margin-bottom:2px;
+  }
+  .status-pill{
+    display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;
+    font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+  }
+  .status-pill.status-on-track{background:#eef4ef;color:var(--green);}
+  .status-pill.status-contested{background:#f7eeee;color:var(--red);}
+  .status-pill.status-too-early{background:#faf3e3;color:var(--amber-dark);}
+  .impl-detail{margin:8px 0 0;color:var(--ink);padding-top:8px;border-top:1px dashed var(--line);}
+
+  /* Timeline */
+  .timeline-wrap{position:relative;padding-left:26px;margin-top:8px;}
+  .timeline-wrap::before{
+    content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line);
+  }
+  .month-header{
+    position:relative;font-family:var(--serif);font-size:19px;color:var(--navy);
+    margin:34px 0 16px;font-style:italic;
+  }
+  .month-header:first-child{margin-top:0;}
+  .month-header::before{
+    content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--paper);
+  }
+  .tl-item{position:relative;margin-bottom:18px;}
+  .tl-item::before{
+    content:"";position:absolute;left:-22px;top:6px;width:8px;height:8px;border-radius:50%;
+    background:var(--navy);border:2px solid var(--paper);
+  }
+  .tl-item.detailed::before{background:var(--accent);}
+  .tl-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px;}
+  .tl-date{font-size:11.5px;color:var(--ink-dim);font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+  .tl-title{font-family:var(--serif);font-size:16.5px;color:var(--navy);margin:2px 0 4px;line-height:1.3;}
+  .tl-blurb{font-size:13.5px;color:var(--ink);margin:0 0 6px;}
+  .tl-footer{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .tl-link{font-size:11.5px;color:var(--accent-dark);text-decoration:none;font-weight:600;}
+  .tl-link:hover{text-decoration:underline;}
+  .tl-full-link{
+    font-size:11.5px;color:#fff;background:var(--navy);padding:2px 10px;border-radius:20px;
+    text-decoration:none;font-weight:700;border:none;cursor:pointer;
+  }
+  .tl-full-link:hover{background:var(--accent-dark);}
+  .timeline-legend{
+    display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink-dim);
+    margin-bottom:16px;
+  }
+  .timeline-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+  .timeline-legend .dot.plain{background:var(--navy);}
+  .timeline-legend .dot.full{background:var(--accent);}
+
+  /* Timeline topic filter chips */
+  .tl-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+  .tl-pill{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+    color:var(--ink-dim);padding:5px 11px;font-size:11.5px;border-radius:20px;cursor:pointer;
+    font-weight:600;letter-spacing:.01em;transition:all .15s;
+  }
+  .tl-pill .swatch{width:8px;height:8px;border-radius:50%;flex:none;}
+  .tl-pill:hover{border-color:var(--navy);color:var(--navy);}
+  .tl-pill.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  /* Horizontal scrubber */
+  .scrubber-outer{
+    overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);background:#fff;
+    border-radius:4px;margin-bottom:28px;cursor:grab;-webkit-overflow-scrolling:touch;
+    user-select:none;
+  }
+  .scrubber-outer.dragging{cursor:grabbing;}
+  .scrubber-outer::-webkit-scrollbar{height:8px;}
+  .scrubber-outer::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+  .scrubber-outer::-webkit-scrollbar-track{background:var(--paper-dim);}
+  .scrubber-track{position:relative;height:96px;min-width:1500px;padding:0 24px;}
+  .scrubber-axis{
+    position:absolute;left:24px;right:24px;top:48px;height:2px;background:var(--line);
+  }
+  .scrubber-tick{position:absolute;top:36px;width:1px;height:26px;background:var(--line);}
+  .scrubber-tick-label{
+    position:absolute;top:64px;transform:translateX(-50%);font-size:10.5px;color:var(--ink-dim);
+    font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;
+  }
+  .tl-node{
+    position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);
+    border:2px solid #fff;box-shadow:0 0 0 1px rgba(16,26,43,.15);cursor:pointer;
+    transition:transform .12s;z-index:2;
+  }
+  .tl-node:hover{transform:translate(-50%,-50%) scale(1.6);z-index:3;}
+  .tl-node.detailed{width:14px;height:14px;box-shadow:0 0 0 2px var(--navy);}
+  .tl-node.dimmed{opacity:.15;}
+
+  .tl-tooltip{
+    position:fixed;background:var(--navy);color:#fff;padding:8px 12px;border-radius:3px;
+    font-size:12px;max-width:260px;line-height:1.4;pointer-events:none;z-index:200;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;
+  }
+  .tl-tooltip b{display:block;font-family:var(--serif);font-size:13px;margin-bottom:2px;}
+  .tl-tooltip .tt-date{color:#9fb0cc;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;}
+
+  /* Timeline list items (clickable) */
+  .tl-item{
+    position:relative;margin-bottom:4px;cursor:pointer;padding:14px 16px;border-radius:3px;
+    transition:background .12s;
+  }
+  .tl-item:hover{background:var(--paper-dim);}
+  .tl-item.dimmed{opacity:.3;}
+  .tl-item.dimmed:hover{background:none;}
+
+  /* Modal */
+  .modal-backdrop{
+    display:none;position:fixed;inset:0;background:rgba(16,26,43,.55);z-index:300;
+    align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal-box{
+    background:var(--paper);max-width:560px;width:100%;max-height:85vh;overflow-y:auto;
+    border-radius:4px;padding:28px 30px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .modal-close{
+    position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;
+    color:var(--ink-dim);cursor:pointer;line-height:1;
+  }
+  .modal-close:hover{color:var(--ink);}
+  .modal-box h3{font-family:var(--serif);font-size:22px;color:var(--navy);margin:10px 0 12px;line-height:1.3;}
+  .modal-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+  .modal-date{color:var(--ink-dim);font-size:12.5px;margin-bottom:14px;}
+  .modal-blurb{font-size:14.5px;margin-bottom:18px;}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+
+  /* Topics grid */
+  .topics-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;
+  }
+  .topic-card{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);
+    padding:16px 18px;cursor:pointer;transition:box-shadow .15s,transform .15s;
+    text-align:left;
+  }
+  .topic-card:hover{box-shadow:0 6px 20px rgba(16,26,43,.1);transform:translateY(-2px);}
+  .tc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;}
+  .tc-name{font-family:var(--serif);font-size:16.5px;color:var(--navy);line-height:1.25;}
+  .tc-count{
+    flex:none;background:var(--paper-dim);color:var(--ink-dim);font-size:11px;font-weight:700;
+    padding:2px 9px;border-radius:20px;border:1px solid var(--line);white-space:nowrap;
+  }
+  .tc-blurb{font-size:12.5px;color:var(--ink-dim);line-height:1.5;}
+
+  /* Bills */
+  .bill-badge{
+    background:var(--accent-dark);color:#fff;padding:3px 9px;border-radius:2px;
+    font-size:11px;letter-spacing:.03em;
+  }
+  .vote-line{color:var(--ink-dim);font-size:12.5px;margin-bottom:12px;}
+  .status-enacted{border-color:var(--green);color:var(--green);}
+  .status-enacted:hover{background:var(--green);color:#fff;}
+  .status-failed{border-color:var(--red);color:var(--red);}
+  .status-failed:hover{background:var(--red);color:#fff;}
+  .status-awaiting{border-color:var(--amber);color:var(--amber-dark);}
+  .status-awaiting:hover{background:var(--amber);color:#fff;}
+  .status-pending{border-color:#2a5f8f;color:#2a5f8f;}
+  .status-pending:hover{background:#2a5f8f;color:#fff;}
+  .status-pill.status-enacted{background:#eef4ef;color:var(--green);}
+  .status-pill.status-failed{background:#f7eeee;color:var(--red);}
+  .status-pill.status-awaiting{background:#faf3e3;color:var(--amber-dark);}
+  .status-pill.status-pending{background:#eaf1f7;color:#2a5f8f;}
+
+  .stage-tracker{display:flex;align-items:flex-start;margin:2px 0 4px;}
+  .stage{flex:1;text-align:center;position:relative;}
+  .stage:not(:last-child)::after{
+    content:"";position:absolute;top:9px;left:50%;width:100%;height:2px;background:var(--line);z-index:0;
+  }
+  .stage-dot{
+    width:20px;height:20px;border-radius:50%;margin:0 auto 6px;position:relative;z-index:1;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;
+    background:var(--line);border:2px solid var(--paper);
+  }
+  .stage.pass .stage-dot{background:var(--green);}
+  .stage.fail .stage-dot{background:var(--red);}
+  .stage.pending .stage-dot{background:#fff;border:2px solid var(--line);color:var(--ink-dim);}
+  .stage-label{font-size:10.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.03em;font-weight:700;}
+
+  /* Courts */
+  .case-badge{
+    background:#5c3d6e;color:#fff;padding:3px 9px;border-radius:2px;
+    font-size:11px;letter-spacing:.03em;
+  }
+  .card.case-card{border-left-color:#5c3d6e;}
+  .crossover-tag{
+    background:#eaf1f7;color:#2a5f8f;padding:3px 9px;border-radius:2px;
+    font-size:10.5px;font-weight:700;border:1px solid #cfe0ee;text-transform:uppercase;letter-spacing:.03em;
+  }
+  .case-related{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+  .case-related a{margin-right:14px;}
+
+  /* Agency Rules */
+  .agency-badge{
+    background:#1f6f5c;color:#fff;padding:3px 9px;border-radius:2px;
+    font-size:11px;letter-spacing:.03em;
+  }
+  .card.agency-card{border-left-color:#1f6f5c;}
+
+  /* State Pushback */
+  .pushback-badge{
+    background:#7a2e3d;color:#fff;padding:3px 9px;border-radius:2px;
+    font-size:11px;letter-spacing:.03em;
+  }
+  .card.pushback-card{border-left-color:#7a2e3d;}
+  .related-links{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+  .related-links a{margin-right:14px;}
+
+  /* About */
+  .about-content{max-width:720px;margin:0 auto;}
+  .about-block{margin-bottom:34px;}
+  .about-block h3{
+    font-family:var(--serif);font-size:20px;color:var(--navy);margin:0 0 12px;
+    padding-bottom:8px;border-bottom:1px solid var(--line);
+  }
+  .about-block p{font-size:14.5px;line-height:1.7;color:var(--ink);margin:0 0 12px;}
+  .about-block p:last-child{margin-bottom:0;}
+  .card-type-row{
+    display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);
+    font-size:13.5px;line-height:1.6;
+  }
+  .card-type-row:last-child{border-bottom:none;}
+  .card-type-name{
+    flex:none;width:150px;font-weight:700;color:var(--navy);font-size:12.5px;
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+
+  footer{
+    background:var(--navy);color:#8b96ad;padding:30px 20px;text-align:center;
+    font-size:12px;margin-top:40px;
+  }
+  footer b{color:#cfd6e4;}
+  .empty-state{text-align:center;padding:60px 20px;color:var(--ink-dim);font-family:var(--serif);font-style:italic;}
+</style>
+</head>
+<body>
+
+<div class="sample-banner">Local UI preview — <b>not a live site</b> · executive order data pulled from the Federal Register on Jul 3, 2026</div>
+
+<header class="masthead">
+  <div class="kicker">The Neutral Brief</div>
+  <h1>Un<span>spun</span></h1>
+  <p class="tagline">Cutting through the spin, one law at a time.</p>
+</header>
+
+<nav class="topnav">
+  <div class="wrap">
+    <div class="links">
+      <a href="#" id="navFeed" class="active" onclick="switchView('feed');return false;">Latest Orders</a>
+      <a href="#" id="navTimeline" onclick="switchView('timeline');return false;">Timeline</a>
+      <a href="#" id="navTopics" onclick="switchView('topics');return false;">Topics</a>
+      <a href="#" id="navBills" onclick="switchView('bills');return false;">Bills</a>
+      <a href="#" id="navCourts" onclick="switchView('courts');return false;">Courts</a>
+      <a href="#" id="navAgencyRules" onclick="switchView('agencyrules');return false;">Agency Rules</a>
+      <a href="#" id="navStatePushback" onclick="switchView('statepushback');return false;">State Pushback</a>
+      <a href="#" id="navAbout" onclick="switchView('about');return false;">About This Project</a>
+    </div>
+    <div class="count" id="resultCount">10 orders</div>
+  </div>
+</nav>
+
+<main>
+  <div id="feedView">
+    <p class="section-label">Filter</p>
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search titles or summaries…">
+      </div>
+      <div class="topic-pills" id="topicPills"></div>
+    </div>
+
+    <p class="section-label">10 Most Recent Executive Orders</p>
+    <div class="feed" id="feed"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">No orders match your filters.</div>
+  </div>
+
+  <div id="timelineView" style="display:none;">
+    <p class="section-label">January 1 – July 3, 2026</p>
+    <div class="timeline-legend">
+      <span><span class="dot full"></span>Full breakdown available in Latest Orders</span>
+      <span><span class="dot plain"></span>Listed with a short summary only</span>
+      <span>Drag the strip below, or click any order for details.</span>
+    </div>
+    <div class="tl-pills" id="timelinePills"></div>
+    <div class="scrubber-outer" id="scrubberOuter">
+      <div class="scrubber-track" id="scrubberTrack"></div>
+    </div>
+    <div id="timelineContainer"></div>
+  </div>
+
+  <div id="topicsView" style="display:none;">
+    <p class="section-label">Browse by Category</p>
+    <p style="font-size:13.5px;color:var(--ink-dim);margin:-8px 0 22px;">19 categories across all 43 orders since January 2026, busiest first. Click a card to see its orders on the Timeline.</p>
+    <div class="topics-grid" id="topicsGrid"></div>
+  </div>
+
+  <div id="billsView" style="display:none;">
+    <p class="section-label">Bills &amp; Laws From This Congress</p>
+    <p style="font-size:13.5px;color:var(--ink-dim);margin:-8px 0 22px;">7 of the most consequential bills moving through the 119th Congress (2025–2026) — enacted, failed, or still in motion — sourced from Congress.gov.</p>
+    <div class="feed" id="billsFeed"></div>
+  </div>
+
+  <div id="courtsView" style="display:none;">
+    <p class="section-label">Supreme Court, October Term 2025</p>
+    <p style="font-size:13.5px;color:var(--ink-dim);margin:-8px 0 22px;">9 major rulings decided between February and June 2026, sourced from official opinions at supremecourt.gov. Vote counts and "what it didn't decide" notes are included because court rulings are often narrower than headlines suggest.</p>
+    <div class="feed" id="courtsFeed"></div>
+  </div>
+
+  <div id="agencyRulesView" style="display:none;">
+    <p class="section-label">Federal Agency Rules & Rulemaking</p>
+    <p style="font-size:13.5px;color:var(--ink-dim);margin:-8px 0 22px;">7 consequential rules from EPA, OPM, DOL, and the FAR Council — the regulatory follow-through that turns an executive order's intent into an actual binding rule, or gets stopped in court before it does.</p>
+    <div class="feed" id="agencyRulesFeed"></div>
+  </div>
+
+  <div id="statePushbackView" style="display:none;">
+    <p class="section-label">State Pushback &amp; Federal Preemption Fights</p>
+    <p style="font-size:13.5px;color:var(--ink-dim);margin:-8px 0 22px;">7 live legal fights between states and the federal government over funding conditions, National Guard deployments, and agency rules — sourced from court filings and state attorneys general offices.</p>
+    <div class="feed" id="statePushbackFeed"></div>
+  </div>
+
+  <div id="aboutView" style="display:none;">
+    <p class="section-label">About This Project</p>
+    <div class="about-content">
+
+      <div class="about-block">
+        <h3>Why this exists</h3>
+        <p>Unspun isn't trying to tell you what to think about any executive order, bill, or ruling — it's trying to strip out the spin so you can judge the thing itself. Left- and right-leaning coverage routinely describe the same government action in ways that sound like two different events happened. The goal here is a plain-language, primary-source account of what actually happened, paired with the strongest real argument on each side, so the disagreement is about the substance instead of about whose version of the facts you heard first.</p>
+      </div>
+
+      <div class="about-block">
+        <h3>How each card gets built</h3>
+        <p>Every summary is written independently from the primary source — the executive order text, the bill text, the court opinion, the federal rule, or the actual court filing — not from news coverage of it. The "Supporters say / Critics say" framing is an attempt to state the strongest genuine argument on each side, not the site's own opinion, and not a false-balance exercise where a weak argument gets inflated just to seem fair. Status details (implementation progress, legislative stage, rulemaking stage, litigation status) reflect the most recent reporting available as of each update.</p>
+      </div>
+
+      <div class="about-block">
+        <h3>What's covered, tab by tab</h3>
+        <p>This is a curated selection of the most consequential government actions, not a comprehensive feed of everything Washington does. "Most consequential" is judged by scale of real-world impact and by how differently the action is already being described across partisan media.</p>
+        <div class="topics-grid" id="aboutTabsGrid"></div>
+      </div>
+
+      <div class="about-block">
+        <h3>How to read the different card types</h3>
+        <div class="card-type-row"><span class="card-type-name">Latest Orders</span><span>An implementation tracker showing the order's stated goal, a measurable target or timeline, and a status — advancing, contested, or too early to assess.</span></div>
+        <div class="card-type-row"><span class="card-type-name">Bills</span><span>A four-stage legislative pipeline (Introduced → House → Senate → President) showing exactly where a bill has passed, failed, or is still pending.</span></div>
+        <div class="card-type-row"><span class="card-type-name">Courts</span><span>Argued/decided dates, the vote count (flagged when it crosses ideological lines), and a "what it decided / what it didn't decide" box, since rulings are often narrower than headlines suggest.</span></div>
+        <div class="card-type-row"><span class="card-type-name">Agency Rules</span><span>A rulemaking-stage tracker (Proposed → Final → Effective → Challenged in Court) showing how far a regulation has actually gotten.</span></div>
+        <div class="card-type-row"><span class="card-type-name">State Pushback</span><span>A "where it stands" box with the court, current status, and next milestone, since litigation doesn't move through fixed stages the way bills or rules do.</span></div>
+      </div>
+
+      <div class="about-block">
+        <h3>Limitations</h3>
+        <p>This is a local preview build, not a live, continuously updated product — dates and statuses reflect the last time this copy was assembled, not real time. Coverage is necessarily selective, sourcing choices involve judgment calls, and readers should treat every card as a starting point for their own reading of the primary source (always linked) rather than a final word.</p>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeOrderModal();">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeOrderModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="tl-tooltip" id="tlTooltip"></div>
+
+<footer>
+  <p><b>Unspun</b> is a concept UI. Order text and dates are sourced from the Federal Register (federalregister.gov); analysis summaries are written independently and labeled where they represent perspectives rather than fact.</p>
+  <p>Local preview build — not connected to a live database.</p>
+</footer>
+
+<script>
+const orders = [
+  {
+    eo: "14414", title: "Advancing Regenerative Agriculture and Strengthening American Farm Resilience",
+    topic: "Agriculture & Environment",
+    signed: "June 25, 2026", published: "June 30, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/30/2026-13254/advancing-regenerative-agriculture-and-strengthening-american-farm-resilience",
+    summary: "Directs the EPA to speed up approval of newer pesticide alternatives and review desiccation-chemical safety data, orders new research into cumulative chemical exposure in the food supply, and expands USDA's Regenerative Agriculture Pilot Program and public-private partnerships for farmers.",
+    why: "Ties into the broader Make America Healthy Again agenda by linking farm policy to chemical exposure and food-supply health. It nudges federal dollars and regulatory priority toward regenerative practices without creating new binding rules.",
+    supporters: "Farm groups and regenerative-ag advocates say faster registration of alternative chemicals and pilot-program funding will cut costs and improve soil health without new mandates.",
+    critics: "Environmental and public-health groups worry that directing EPA to expedite registrations could pressure the agency to move faster than its risk-assessment process typically allows, even though the order says it must stay within statutory requirements.",
+    implGoal: "Speed alternative-pesticide registrations, expand regenerative-ag funding, and launch cumulative chemical-exposure research.",
+    implTarget: "No hard deadlines — EPA and USDA directed to act \"as expeditiously as possible\" on an ongoing basis.",
+    implStatus: "on-track", implStatusLabel: "Advancing",
+    implDetail: "USDA finalized a related Regenerative Feedstock Rule the same week, and EPA has begun prioritizing alternative-pesticide registrations. But the order adds no new funding, and USDA's NRCS field staff — who administer these programs on the ground — has shrunk roughly 25% since 2025, raising doubts about delivery capacity."
+  },
+  {
+    eo: "14413", title: "Ushering in the Next Frontier of Quantum Innovation",
+    topic: "Science & Technology",
+    signed: "June 22, 2026", published: "June 25, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/25/2026-12910/ushering-in-the-next-frontier-of-quantum-innovation",
+    summary: "Launches a national effort to build a large-scale quantum computer at a Department of Energy facility, updates the National Quantum Strategy, and directs agencies to build workforce pipelines, secure quantum supply chains, and counter foreign espionage targeting quantum research.",
+    why: "Signals quantum computing is now a top-tier national-security and industrial-policy priority, similar to how the government treated semiconductors and AI in prior years.",
+    supporters: "Tech industry and national-security officials argue the U.S. needs a coordinated push to stay ahead of China in quantum research, sensing, and cryptography-breaking capability.",
+    critics: "Some fiscal and government-efficiency advocates question whether a new federally-run computing effort is the best use of resources versus funding university and private-sector research directly.",
+    implGoal: "Update the National Quantum Strategy and stand up a national quantum computer (QC-ADDS) at a DOE facility.",
+    implTarget: "Earliest deadline: DoW picks 3 priority sensor projects within 60 days (~Aug 21, 2026). Strategy update due within 180 days (~Dec 19, 2026).",
+    implStatus: "too-early", implStatusLabel: "Too Early to Assess",
+    implDetail: "Every deadline in this order is still months out — none have arrived yet as of July 3, 2026. No agency deliverables are due or overdue at this point."
+  },
+  {
+    eo: "14412", title: "Securing the Nation Against Advanced Cryptographic Attacks",
+    topic: "Cybersecurity",
+    signed: "June 22, 2026", published: "June 25, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks",
+    summary: "Sets hard deadlines (2030 for key establishment, 2031 for digital signatures) for federal agencies and their contractors to migrate high-value systems to NIST's post-quantum cryptography standards, and orders new FAR rules requiring contractor compliance.",
+    why: "Addresses 'harvest now, decrypt later' attacks, where adversaries steal encrypted data today to decrypt once quantum computers are powerful enough. It puts a real compliance clock on federal contractors.",
+    supporters: "Cybersecurity officials call the order overdue, noting agencies have been slow to inventory and upgrade cryptographic systems despite years of NIST warnings.",
+    critics: "Smaller federal contractors and IT vendors may flag the multi-year migration as costly and technically demanding, especially the requirement to overhaul vulnerability-disclosure and procurement rules.",
+    implGoal: "Migrate federal high-value IT systems — and eventually contractors — to quantum-resistant encryption.",
+    implTarget: "Agencies name PQC migration leads within 30 days (~Jul 22, 2026). Final deadlines: key establishment by Dec 31, 2030; digital signatures by Dec 31, 2031.",
+    implStatus: "too-early", implStatusLabel: "Too Early to Assess",
+    implDetail: "The first deadline hasn't arrived yet (~3 weeks out). Industry groups have already welcomed the order as a milestone and are urging agencies to start migration work ahead of the formal deadline, but no compliance checkpoint has come due."
+  },
+  {
+    eo: "14411", title: "Strengthening Customs Enforcement",
+    topic: "Trade & Commerce",
+    signed: "June 3, 2026", published: "June 10, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/10/2026-11595/strengthening-customs-enforcement",
+    summary: "Raises bonding and disclosure requirements for importers of record, bars foreign importers from using the low-value 'informal entry' pathway, sets minimum penalty floors for violations, and expands vetting of customs brokers and freight forwarders.",
+    why: "Targets undervaluation, forced-labor imports, and duty evasion by tightening who can import goods into the U.S. and how. It specifically singles out foreign-based importers for stricter treatment than U.S.-based ones.",
+    supporters: "Domestic manufacturers and CBP officials argue foreign sellers have exploited informal-entry loopholes (including de minimis shipments) to undercut U.S. businesses and dodge accountability.",
+    critics: "Import-reliant retailers and small e-commerce sellers warn the new bonding and disclosure requirements will raise costs and slow shipments, and note the order treats foreign and domestic importers differently, which could draw legal challenges.",
+    implGoal: "Tighten importer-of-record bonding, disclosure, and vetting; close the low-value \"informal entry\" loophole for foreign importers.",
+    implTarget: "Legislative recommendations within 45 days (~Jul 18, 2026). Most substantive rules (bonding, \"good standing,\" registry updates) within 90–180 days (Sept–Nov 2026).",
+    implStatus: "too-early", implStatusLabel: "Too Early to Assess",
+    implDetail: "No deadline has arrived yet — the earliest is ~Jul 18. Trade press is already calling it a \"customs enforcement earthquake\" and warning importer-of-record status is becoming a strict-liability position, well ahead of any rule actually taking effect."
+  },
+  {
+    eo: "14410", title: "Implementing Schedule Policy/Career in the Excepted Service",
+    topic: "Federal Workforce",
+    signed: "June 3, 2026", published: "June 10, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/10/2026-11594/implementing-schedule-policycareer-in-the-excepted-service",
+    summary: "Formally moves a large list of 'policy-influencing' federal career positions into Schedule Policy/Career (the successor to the 2020 'Schedule F' proposal), stripping standard adverse-action removal protections from those roles and creating a new bonus-pool award program for employees in the schedule.",
+    why: "This is one of the most consequential civil-service changes in decades — it determines how easily an administration can remove career officials in policy-adjacent roles, regardless of which party holds the White House.",
+    supporters: "Supporters call it accountability reform, citing data in the order that few federal supervisors believe they can remove poor performers under current rules.",
+    critics: "Federal employee unions and many former civil-service officials — across administrations — warn it could let any president reclassify and fire large numbers of career (non-political) staff, undermining the merit-based civil service system built after the 1883 Pendleton Act.",
+    implGoal: "Reclassify policy-influencing career positions into Schedule Policy/Career, removing standard adverse-action protections.",
+    implTarget: "Agencies notify affected employees within 7 days (by Jun 10, 2026). OPM rule revisions within 60 days (~Aug 2, 2026).",
+    implStatus: "contested", implStatusLabel: "Contested / Litigation",
+    implDetail: "OPM issued implementation guidance Jun 8 and roughly 8,000 senior (mostly GS-15+) positions have been reclassified so far — well below the up to 50,000 once floated. AFGE, AFSCME, AFL-CIO, and PEER are suing in federal court on constitutional and APA grounds; every injunction won so far has been stayed on appeal, so the policy remains in effect while litigation continues."
+  },
+  {
+    eo: "14409", title: "Promoting Advanced Artificial Intelligence Innovation and Security",
+    topic: "Artificial Intelligence",
+    signed: "June 2, 2026", published: "June 5, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security",
+    summary: "Directs agencies to harden federal and critical-infrastructure systems against AI-enabled cyberattacks, creates a voluntary program letting AI developers share 'covered frontier models' with the government for pre-release security testing, and directs DOJ to prioritize prosecuting AI-enabled computer crimes. Explicitly states it creates no mandatory AI licensing regime.",
+    why: "Continues the administration's light-touch approach to AI regulation — favoring voluntary industry cooperation and cybersecurity hardening over binding safety rules for AI developers.",
+    supporters: "AI industry groups favor the voluntary framework, arguing it protects national security without slowing innovation or imposing a licensing bureaucracy.",
+    critics: "AI-safety researchers and some lawmakers argue voluntary pre-release testing lacks teeth, since the order explicitly rules out any mandatory oversight of frontier model development.",
+    implGoal: "Harden federal and critical-infrastructure systems against AI-enabled cyberattacks and build a voluntary frontier-model security review process.",
+    implTarget: "Five separate actions due within 30 days (Jul 2, 2026): CNSS/DoW system hardening, CISA binding directives, Treasury AI-cybersecurity clearinghouse, OMB funding review. Frontier-model framework due within 60 days (~Aug 1).",
+    implStatus: "on-track", implStatusLabel: "Ahead of Schedule",
+    implDetail: "CISA released Binding Operational Directive 26-04 (new risk-based vulnerability-patching rules) about 8 days after signing — well ahead of its 30-day deadline. The other three same-day items (DoW hardening, Treasury's clearinghouse, OMB's funding review) were due yesterday; I could not confirm on the record whether all of them are complete yet."
+  },
+  {
+    eo: "14408", title: "Removing Unnecessary and Counterproductive Restrictions on Access to Federal Lands",
+    topic: "Public Lands",
+    signed: "May 29, 2026", published: "June 3, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/03/2026-11181/removing-unnecessary-and-counterproductive-restrictions-on-access-to-federal-lands",
+    summary: "Rescinds two 1970s executive orders (11644 and 11989) that set specific wildlife- and conflict-minimization criteria for off-road-vehicle use on federal lands, directing Interior, Agriculture, and other agencies to rewrite access rules based on existing environmental statutes instead.",
+    why: "Removes a 50-year-old regulatory framework for off-road-vehicle access, betting that existing laws like NEPA and the Endangered Species Act are sufficient without the older orders' specific criteria.",
+    supporters: "Off-road recreation and energy-access groups say the rescinded criteria were vague and were used to justify de facto bans on legitimate land use.",
+    critics: "Conservation groups worry that until new agency rules are written, there's a gap where the specific wildlife-habitat and user-conflict protections no longer apply.",
+    implGoal: "Rescind 1970s off-road-vehicle criteria and have agencies rewrite access rules under existing environmental statutes.",
+    implTarget: "Rescission is immediate/self-executing. Follow-on rulemakings have no fixed deadline.",
+    implStatus: "on-track", implStatusLabel: "Advancing",
+    implDetail: "The rescission took effect immediately on signing. BLM has confirmed it's beginning to revise its off-road-vehicle regulations (43 CFR 8340), but says current rules — and closed trails — remain in force until that rulemaking is finished, so nothing has practically changed for off-roaders yet. Conservation and hunting groups are already warning about habitat impact once new rules land."
+  },
+  {
+    eo: "14407", title: "Realigning United States Core Childhood Vaccine Recommendations With Best Practices From Peer, Developed Countries",
+    topic: "Public Health",
+    signed: "May 29, 2026", published: "June 3, 2026",
+    url: "https://www.federalregister.gov/documents/2026/06/03/2026-11180/realigning-united-states-core-childhood-vaccine-recommendations-with-best-practices-from-peer",
+    summary: "Directs the CDC and its Advisory Committee on Immunization Practices to update the childhood vaccine schedule based on an HHS assessment finding the U.S. recommends more vaccines than peer nations. Current vaccines remain covered without cost-sharing under insurance, Medicaid, CHIP, and the Vaccines for Children program while the review proceeds.",
+    why: "One of the most consequential — and contested — public-health orders in this batch. It could reshape the immunization schedule millions of American children follow, and sits inside a broader administration push to revisit vaccine policy.",
+    supporters: "Backers argue the U.S. schedule should be benchmarked against peer nations and that parents and doctors deserve more flexibility in timing and sequencing shots.",
+    critics: "Major medical associations and many public-health experts have warned that narrowing the recommended schedule, even without removing coverage, risks lowering vaccination rates and herd immunity if recommendations shift away from current CDC guidance.",
+    implGoal: "Have CDC/ACIP review the HHS peer-country assessment and update the childhood vaccine schedule accordingly.",
+    implTarget: "No fixed deadline — an open-ended review directive.",
+    implStatus: "contested", implStatusLabel: "Contested / Litigation",
+    implDetail: "Implementation is entangled with an earlier fight: a Massachusetts federal court stayed a January 2026 CDC schedule change (made without going through ACIP) and reverted the schedule to its May 2025 version; that ruling is on appeal to the First Circuit. HHS moved to reconstitute ACIP in May, but it's unclear whether ACIP currently has enough seated members to act on this order at all. Several medical societies have published their own competing schedules, and some states have adopted those instead."
+  },
+  {
+    eo: "14406", title: "Restoring Integrity to America's Financial System",
+    topic: "Banking & Finance",
+    signed: "May 19, 2026", published: "May 22, 2026",
+    url: "https://www.federalregister.gov/documents/2026/05/22/2026-10400/restoring-integrity-to-americas-financial-system",
+    summary: "Directs Treasury to issue bank guidance flagging red flags tied to unauthorized-worker payroll schemes, propose stronger customer due-diligence (KYC) rules, and directs the CFPB and bank regulators to let lenders factor immigration/deportation risk into 'ability-to-repay' credit underwriting.",
+    why: "Merges financial-crimes enforcement with immigration policy — banks would be encouraged to treat immigration status as a credit-risk and fraud-risk signal, a notable expansion of what counts as relevant underwriting data.",
+    supporters: "Backers frame it as closing money-laundering and payroll-fraud loopholes tied to unauthorized employment, citing documented cases of large-scale laundering networks.",
+    critics: "Consumer and immigrant-advocacy groups warn it could lead banks to over-flag lawful immigrants, mixed-status families, or ITIN holders, reducing financial access for people with legal status.",
+    implGoal: "Get banks flagging immigration-status-linked fraud/laundering risk and factoring deportation risk into credit underwriting.",
+    implTarget: "Treasury advisory within 60 days (~Jul 18, 2026). BSA rule proposals within 90–180 days (Aug–Nov 2026).",
+    implStatus: "on-track", implStatusLabel: "Ahead of Schedule",
+    implDetail: "FinCEN, together with the IRS and bank regulators, already issued the required advisory ahead of its Jul 18 deadline. Consumer and immigration attorneys report lenders are already tightening scrutiny of ITIN holders and foreign-ID applicants even before any final rule is in place."
+  },
+  {
+    eo: "14405", title: "Integrating Financial Technology Innovation Into Regulatory Frameworks",
+    topic: "Banking & Finance",
+    signed: "May 19, 2026", published: "May 22, 2026",
+    url: "https://www.federalregister.gov/documents/2026/05/22/2026-10399/integrating-financial-technology-innovation-into-regulatory-frameworks",
+    summary: "Directs federal financial regulators (CFPB, SEC, NCUA, CFTC, FDIC, OCC) to streamline rules that make it hard for fintech firms to partner with banks or obtain charters, and asks the Federal Reserve to study expanding fintech and digital-asset firms' direct access to Federal Reserve payment accounts.",
+    why: "Could reshape competition between traditional banks and fintech/digital-asset firms by lowering entry barriers and potentially granting non-banks more direct access to the core U.S. payment system.",
+    supporters: "Fintech and digital-asset industry groups say outdated, fragmented rules have long favored incumbent banks and blocked useful innovation from reaching consumers.",
+    critics: "Some consumer-protection advocates and community bankers caution that expanding direct Fed access to less-regulated non-bank firms could introduce new risks to payment-system stability without bank-level safeguards.",
+    implGoal: "Ease fintech-bank partnership and bank-charter barriers; study expanding fintech/digital-asset access to Fed payment rails.",
+    implTarget: "Six regulators (SEC, CFTC, OCC, FDIC, CFPB, NCUA) complete review within 90 days (~Aug 17, 2026). Federal Reserve report within 120 days (~Sept 16, 2026).",
+    implStatus: "on-track", implStatusLabel: "Ahead of Schedule",
+    implDetail: "The CFTC already opened a formal Request for Information on rules that block fintech partnerships on June 22 — well before its August deadline. Status of the other five regulators' reviews isn't yet public. Any substantive rule changes still require notice-and-comment rulemaking, so real changes won't land before late 2026 at the earliest."
+  }
+];
+
+// Full chronological list of every EO signed in 2026, Jan 1 – Jul 3.
+// Dates are Federal Register publication dates. The 10 most recent (marked
+// detailed:true) have full breakdowns in the Latest Orders feed above.
+const timelineOrders = [
+  {eo:"14372", date:"2026-01-13", title:"Prioritizing the Warfighter in Defense Contracting", topic:"National Security", url:"https://www.federalregister.gov/documents/2026/01/13/2026-00554/prioritizing-the-warfighter-in-defense-contracting", blurb:"Directs the Pentagon to weigh combat performance and warfighter feedback more heavily in weapons-procurement decisions."},
+  {eo:"14373", date:"2026-01-15", title:"Safeguarding Venezuelan Oil Revenue for the Good of the American and Venezuelan People", topic:"Foreign Policy", url:"https://www.federalregister.gov/documents/2026/01/15/2026-00831/safeguarding-venezuelan-oil-revenue-for-the-good-of-the-american-and-venezuelan-people", blurb:"Shields Venezuelan oil revenue held in U.S. Treasury accounts from courts and creditors, issued in the wake of Maduro's capture by U.S. forces."},
+  {eo:"14374", date:"2026-01-20", title:"Establishing a Second Emergency Board To Investigate Disputes Between the Long Island Rail Road Company and Certain of Its Employees", topic:"Labor Relations", url:"https://www.federalregister.gov/documents/2026/01/20/2026-01061/establishing-a-second-emergency-board-to-investigate-disputes-between-the-long-island-rail-road", blurb:"Creates a federal emergency board under the Railway Labor Act to help resolve a labor dispute between the LIRR and its unions."},
+  {eo:"14375", date:"2026-01-22", title:"Designating the Board of Peace as a Public International Organization Entitled To Enjoy Certain Privileges, Exemptions, and Immunities", topic:"Foreign Policy", url:"https://www.federalregister.gov/documents/2026/01/22/2026-01271/designating-the-board-of-peace-as-a-public-international-organization-entitled-to-enjoy-certain", blurb:"Grants the newly formed \"Board of Peace\" the legal status and diplomatic privileges the U.S. extends to international organizations."},
+  {eo:"14376", date:"2026-01-23", title:"Stopping Wall Street From Competing With Main Street Homebuyers", topic:"Housing", url:"https://www.federalregister.gov/documents/2026/01/23/2026-01424/stopping-wall-street-from-competing-with-main-street-homebuyers", blurb:"Directs federal agencies to study and curb large institutional investors' bulk purchases of single-family homes."},
+  {eo:"14377", date:"2026-01-29", title:"Addressing State and Local Failures To Rebuild Los Angeles After Wildfire Disasters", topic:"Emergency Management", url:"https://www.federalregister.gov/documents/2026/01/29/2026-01871/addressing-state-and-local-failures-to-rebuild-los-angeles-after-wildfire-disasters", blurb:"Ties some federal rebuilding support to California and Los Angeles permitting and zoning reform after the wildfires."},
+  {eo:"14378", date:"2026-01-29", title:"Continuance of the Federal Emergency Management Agency Review Council", topic:"Emergency Management", url:"https://www.federalregister.gov/documents/2026/01/29/2026-01872/continuance-of-the-federal-emergency-management-agency-review-council", blurb:"Extends the life of the advisory council reviewing FEMA's structure and operations."},
+  {eo:"14379", date:"2026-02-03", title:"Addressing Addiction Through the Great American Recovery Initiative", topic:"Public Health", url:"https://www.federalregister.gov/documents/2026/02/03/2026-02249/addressing-addiction-through-the-great-american-recovery-initiative", blurb:"Establishes a White House initiative coordinating federal addiction-treatment and recovery efforts across agencies."},
+  {eo:"14380", date:"2026-02-03", title:"Addressing Threats to the United States by the Government of Cuba", topic:"Foreign Policy", url:"https://www.federalregister.gov/documents/2026/02/03/2026-02250/addressing-threats-to-the-united-states-by-the-government-of-cuba", blurb:"Declares a national emergency over Cuban government actions and authorizes new tariffs on countries that buy Cuban oil."},
+  {eo:"14381", date:"2026-02-04", title:"Celebrating American Greatness With American Motor Racing", topic:"Sports & Culture", url:"https://www.federalregister.gov/documents/2026/02/04/2026-02292/celebrating-american-greatness-with-american-motor-racing", blurb:"Directs federal agencies to help expedite permits for an INDYCAR street race near the National Mall for America's 250th anniversary."},
+  {eo:"14382", date:"2026-02-11", title:"Addressing Threats to the United States by the Government of Iran", topic:"Foreign Policy", url:"https://www.federalregister.gov/documents/2026/02/11/2026-02813/addressing-threats-to-the-united-states-by-the-government-of-iran", blurb:"Authorizes new tariffs on countries that trade with Iran, building on existing sanctions."},
+  {eo:"14383", date:"2026-02-11", title:"Establishing an America First Arms Transfer Strategy", topic:"National Security", url:"https://www.federalregister.gov/documents/2026/02/11/2026-02814/establishing-an-america-first-arms-transfer-strategy", blurb:"Directs agencies to streamline arms sales and expand domestic weapons-production capacity for allied countries."},
+  {eo:"14384", date:"2026-02-11", title:"Modifying Duties To Address Threats to the United States by the Government of the Russian Federation", topic:"Trade & Commerce", url:"https://www.federalregister.gov/documents/2026/02/11/2026-02818/modifying-duties-to-address-threats-to-the-united-states-by-the-government-of-the-russian-federation", blurb:"Removes a 25% tariff on Indian imports tied to Russian oil purchases, citing India's commitment to cut Russian energy imports."},
+  {eo:"14385", date:"2026-02-11", title:"Protecting the National Security and Welfare of the United States and Its Citizens From Criminal Actors and Other Public Safety Threats", topic:"Immigration", url:"https://www.federalregister.gov/documents/2026/02/11/2026-02819/protecting-the-national-security-and-welfare-of-the-united-states-and-its-citizens-from-criminal", blurb:"Lets DHS access DOJ criminal records for immigration vetting and share felony-conviction data with Visa Waiver Program allies."},
+  {eo:"14386", date:"2026-02-17", title:"Strengthening United States National Defense With America's Beautiful Clean Coal Power Generation Fleet", topic:"Energy & Environment", url:"https://www.federalregister.gov/documents/2026/02/17/2026-03156/strengthening-united-states-national-defense-with-americas-beautiful-clean-coal-power-generation", blurb:"Directs agencies to prioritize and support coal power generation as a national-security and grid-stability priority."},
+  {eo:"14387", date:"2026-02-23", title:"Promoting the National Defense by Ensuring an Adequate Supply of Elemental Phosphorus and Glyphosate-Based Herbicides", topic:"Agriculture & Environment", url:"https://www.federalregister.gov/documents/2026/02/23/2026-03628/promoting-the-national-defense-by-ensuring-an-adequate-supply-of-elemental-phosphorus-and", blurb:"Declares phosphorus and glyphosate herbicides critical to national defense and invokes the Defense Production Act to secure domestic supply."},
+  {eo:"14388", date:"2026-02-25", title:"Continuing the Suspension of Duty-Free De Minimis Treatment for All Countries", topic:"Trade & Commerce", url:"https://www.federalregister.gov/documents/2026/02/25/2026-03829/continuing-the-suspension-of-duty-free-de-minimis-treatment-for-all-countries", blurb:"Keeps customs duties applying to low-value imports from all countries, continuing the earlier end of duty-free \"de minimis\" treatment."},
+  {eo:"14389", date:"2026-02-25", title:"Ending Certain Tariff Actions", topic:"Trade & Commerce", url:"https://www.federalregister.gov/documents/2026/02/25/2026-03832/ending-certain-tariff-actions", blurb:"Terminates emergency-powers tariffs on several countries, including Canada, Mexico, and China, while leaving the underlying emergencies in place."},
+  {eo:"14390", date:"2026-03-11", title:"Combating Cybercrime, Fraud, and Predatory Schemes Against American Citizens", topic:"Cybersecurity", url:"https://www.federalregister.gov/documents/2026/03/11/2026-04826/combating-cybercrime-fraud-and-predatory-schemes-against-american-citizens", blurb:"Directs a coordinated federal strategy to disrupt cybercrime and fraud networks and expand victim-restitution efforts."},
+  {eo:"14391", date:"2026-03-18", title:"Adjusting Certain Delegations Under the Defense Production Act", topic:"National Security", url:"https://www.federalregister.gov/documents/2026/03/18/2026-05382/adjusting-certain-delegations-under-the-defense-production-act", blurb:"Reassigns which officials and agencies can exercise specific Defense Production Act authorities."},
+  {eo:"14392", date:"2026-03-18", title:"Ensuring Truthful Advertising of Products Claiming To Be Made in America", topic:"Trade & Commerce", url:"https://www.federalregister.gov/documents/2026/03/18/2026-05383/ensuring-truthful-advertising-of-products-claiming-to-be-made-in-america", blurb:"Directs the FTC to step up enforcement against false \"Made in America\" labeling claims."},
+  {eo:"14393", date:"2026-03-18", title:"Promoting Access to Mortgage Credit", topic:"Housing", url:"https://www.federalregister.gov/documents/2026/03/18/2026-05384/promoting-access-to-mortgage-credit", blurb:"Directs housing and financial regulators to review rules seen as restricting mortgage-credit availability."},
+  {eo:"14394", date:"2026-03-18", title:"Removing Regulatory Barriers to Affordable Home Construction", topic:"Housing", url:"https://www.federalregister.gov/documents/2026/03/18/2026-05388/removing-regulatory-barriers-to-affordable-home-construction", blurb:"Directs agencies to identify and cut federal rules that add cost to building new homes."},
+  {eo:"14395", date:"2026-03-19", title:"Establishing the Task Force To Eliminate Fraud", topic:"Government Reform", url:"https://www.federalregister.gov/documents/2026/03/19/2026-05497/establishing-the-task-force-to-eliminate-fraud", blurb:"Creates a cross-agency task force focused on rooting out fraud in federal programs and payments."},
+  {eo:"14396", date:"2026-03-25", title:"Preserving America's Game", topic:"Sports & Culture", url:"https://www.federalregister.gov/documents/2026/03/25/2026-05867/preserving-americas-game", blurb:"Directs agencies, including the FCC, to protect the Army-Navy football game's traditional December broadcast slot from Playoff scheduling conflicts."},
+  {eo:"14397", date:"2026-03-27", title:"Further Continuance of the Federal Emergency Management Agency Review Council", topic:"Emergency Management", url:"https://www.federalregister.gov/documents/2026/03/27/2026-06075/further-continuance-of-the-federal-emergency-management-agency-review-council", blurb:"Extends the FEMA Review Council's mandate again."},
+  {eo:"14398", date:"2026-03-31", title:"Addressing DEI Discrimination by Federal Contractors", topic:"Government Reform", url:"https://www.federalregister.gov/documents/2026/03/31/2026-06286/addressing-dei-discrimination-by-federal-contractors", blurb:"Directs agencies to scrutinize federal contractors' diversity, equity, and inclusion programs for alleged discriminatory practices."},
+  {eo:"14399", date:"2026-04-03", title:"Ensuring Citizenship Verification and Integrity in Federal Elections", topic:"Elections", url:"https://www.federalregister.gov/documents/2026/04/03/2026-06601/ensuring-citizenship-verification-and-integrity-in-federal-elections", blurb:"Directs federal agencies to support citizenship-verification measures in federal elections."},
+  {eo:"14400", date:"2026-04-09", title:"Urgent National Action To Save College Sports", topic:"Sports & Culture", url:"https://www.federalregister.gov/documents/2026/04/09/2026-06961/urgent-national-action-to-save-college-sports", blurb:"Sets NCAA-oriented rules on NIL payments and transfer eligibility, enforced through schools' eligibility for federal grants, effective Aug 1, 2026."},
+  {eo:"14401", date:"2026-04-22", title:"Accelerating Medical Treatments for Serious Mental Illness", topic:"Public Health", url:"https://www.federalregister.gov/documents/2026/04/22/2026-07907/accelerating-medical-treatments-for-serious-mental-illness", blurb:"Directs FDA and HHS to speed up review pathways for treatments targeting serious mental illness."},
+  {eo:"14402", date:"2026-05-05", title:"Promoting Efficiency, Accountability, and Performance in Federal Contracting", topic:"Government Reform", url:"https://www.federalregister.gov/documents/2026/05/05/2026-08900/promoting-efficiency-accountability-and-performance-in-federal-contracting", blurb:"Directs reforms to federal procurement rules aimed at performance and accountability."},
+  {eo:"14403", date:"2026-05-05", title:"Promoting Retirement-Savings Access for American Workers by Establishing TrumpIRA.gov", topic:"Banking & Finance", url:"https://www.federalregister.gov/documents/2026/05/05/2026-08908/promoting-retirement-savings-access-for-american-workers-by-establishing-trumpiragov", blurb:"Directs creation of a federal web portal aimed at expanding worker access to retirement-savings accounts."},
+  {eo:"14404", date:"2026-05-07", title:"Imposing Sanctions on Those Responsible for Repression in Cuba and for Threats to United States National Security and Foreign Policy", topic:"Foreign Policy", url:"https://www.federalregister.gov/documents/2026/05/07/2026-09173/imposing-sanctions-on-those-responsible-for-repression-in-cuba-and-for-threats-to-united-states", blurb:"Authorizes new sanctions on Cuban officials tied to repression and related security threats."},
+  {eo:"14405", date:"2026-05-22", title:"Integrating Financial Technology Innovation Into Regulatory Frameworks", topic:"Banking & Finance", url:"https://www.federalregister.gov/documents/2026/05/22/2026-10399/integrating-financial-technology-innovation-into-regulatory-frameworks", blurb:"Directs regulators to ease fintech-bank partnership rules and study expanding fintech access to Fed payment rails.", detailed:true},
+  {eo:"14406", date:"2026-05-22", title:"Restoring Integrity to America's Financial System", topic:"Banking & Finance", url:"https://www.federalregister.gov/documents/2026/05/22/2026-10400/restoring-integrity-to-americas-financial-system", blurb:"Directs Treasury and bank regulators to flag immigration-linked financial fraud risk and factor it into lending decisions.", detailed:true},
+  {eo:"14407", date:"2026-06-03", title:"Realigning United States Core Childhood Vaccine Recommendations With Best Practices From Peer, Developed Countries", topic:"Public Health", url:"https://www.federalregister.gov/documents/2026/06/03/2026-11180/realigning-united-states-core-childhood-vaccine-recommendations-with-best-practices-from-peer", blurb:"Directs CDC/ACIP to review and update the childhood vaccine schedule against peer-nation benchmarks.", detailed:true},
+  {eo:"14408", date:"2026-06-03", title:"Removing Unnecessary and Counterproductive Restrictions on Access to Federal Lands", topic:"Public Lands", url:"https://www.federalregister.gov/documents/2026/06/03/2026-11181/removing-unnecessary-and-counterproductive-restrictions-on-access-to-federal-lands", blurb:"Rescinds 1970s off-road-vehicle rules and directs agencies to rewrite federal land access rules.", detailed:true},
+  {eo:"14409", date:"2026-06-05", title:"Promoting Advanced Artificial Intelligence Innovation and Security", topic:"Artificial Intelligence", url:"https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security", blurb:"Directs cyber hardening against AI threats and creates a voluntary frontier-AI-model security review process.", detailed:true},
+  {eo:"14410", date:"2026-06-10", title:"Implementing Schedule Policy/Career in the Excepted Service", topic:"Federal Workforce", url:"https://www.federalregister.gov/documents/2026/06/10/2026-11594/implementing-schedule-policycareer-in-the-excepted-service", blurb:"Reclassifies policy-influencing federal career jobs, stripping standard removal protections.", detailed:true},
+  {eo:"14411", date:"2026-06-10", title:"Strengthening Customs Enforcement", topic:"Trade & Commerce", url:"https://www.federalregister.gov/documents/2026/06/10/2026-11595/strengthening-customs-enforcement", blurb:"Tightens bonding, disclosure, and vetting requirements for importers of record.", detailed:true},
+  {eo:"14412", date:"2026-06-25", title:"Securing the Nation Against Advanced Cryptographic Attacks", topic:"Cybersecurity", url:"https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks", blurb:"Sets 2030/2031 deadlines for federal systems to migrate to quantum-resistant encryption.", detailed:true},
+  {eo:"14413", date:"2026-06-25", title:"Ushering in the Next Frontier of Quantum Innovation", topic:"Science & Technology", url:"https://www.federalregister.gov/documents/2026/06/25/2026-12910/ushering-in-the-next-frontier-of-quantum-innovation", blurb:"Launches a national quantum-computing effort and updates U.S. quantum strategy.", detailed:true},
+  {eo:"14414", date:"2026-06-30", title:"Advancing Regenerative Agriculture and Strengthening American Farm Resilience", topic:"Agriculture & Environment", url:"https://www.federalregister.gov/documents/2026/06/30/2026-13254/advancing-regenerative-agriculture-and-strengthening-american-farm-resilience", blurb:"Directs EPA/USDA to speed alternative-pesticide approvals and expand regenerative-farming funding.", detailed:true}
+];
+
+const topics = ["All", ...new Set(orders.map(o => o.topic))];
+let activeTopic = "All";
+let searchTerm = "";
+
+function renderPills(){
+  const wrap = document.getElementById('topicPills');
+  wrap.innerHTML = topics.map(t =>
+    `<button class="pill ${t===activeTopic?'active':''}" data-topic="${t}">${t}</button>`
+  ).join('');
+  wrap.querySelectorAll('.pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeTopic = btn.dataset.topic;
+      renderPills();
+      renderFeed();
+    });
+  });
+}
+
+function cardHtml(o, idx){
+  return `
+  <article class="card" id="order-${o.eo}">
+    <div class="card-meta">
+      <span class="eo-badge">EO ${o.eo}</span>
+      <span class="topic-tag">${o.topic}</span>
+    </div>
+    <h2>${o.title}</h2>
+    <div class="dates">Signed ${o.signed} &nbsp;·&nbsp; Published in Federal Register ${o.published}</div>
+    <p class="summary">${o.summary}</p>
+    <div class="why"><b>Why it matters:</b> ${o.why}</div>
+    <div class="stance-wrap" id="stance-${idx}">
+      <div class="stance">
+        <div class="col supporters"><span class="col-label">Supporters say</span>${o.supporters}</div>
+        <div class="col critics"><span class="col-label">Critics say</span>${o.critics}</div>
+      </div>
+    </div>
+    <div class="impl-wrap" id="impl-${idx}">
+      <div class="impl-box">
+        <div class="impl-row"><span class="impl-label">Stated goal</span>${o.implGoal}</div>
+        <div class="impl-row"><span class="impl-label">Measurable target / timeline</span>${o.implTarget}</div>
+        <div class="impl-row"><span class="impl-label">Status</span><span class="status-pill status-${o.implStatus}">${o.implStatusLabel}</span></div>
+        <p class="impl-detail">${o.implDetail}</p>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-buttons">
+        <button class="toggle-btn" onclick="toggleWrap('stance-${idx}', this)">Where people stand <span class="arrow">▾</span></button>
+        <button class="toggle-btn status-btn status-${o.implStatus}" onclick="toggleWrap('impl-${idx}', this)">Implementation — ${o.implStatusLabel} <span class="arrow">▾</span></button>
+      </div>
+      <a class="source-link" href="${o.url}" target="_blank" rel="noopener">Read full text on Federal Register →</a>
+    </div>
+  </article>`;
+}
+
+function toggleWrap(id, btn){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const arrow = btn.querySelector('.arrow');
+  if(arrow) arrow.textContent = el.classList.contains('open') ? '▴' : '▾';
+}
+
+function renderFeed(){
+  const feed = document.getElementById('feed');
+  const empty = document.getElementById('emptyState');
+  const filtered = orders.filter(o=>{
+    const topicMatch = activeTopic === "All" || o.topic === activeTopic;
+    const term = searchTerm.trim().toLowerCase();
+    const textMatch = !term || (o.title + o.summary).toLowerCase().includes(term);
+    return topicMatch && textMatch;
+  });
+  document.getElementById('resultCount').textContent = filtered.length + (filtered.length===1 ? ' order' : ' orders');
+  if(filtered.length === 0){
+    feed.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  feed.innerHTML = filtered.map((o)=> cardHtml(o, orders.indexOf(o))).join('');
+}
+
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  searchTerm = e.target.value;
+  renderFeed();
+});
+
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+const TOPIC_COLORS = {
+  "National Security": "#6b4c9a",
+  "Foreign Policy": "#2f7a68",
+  "Labor Relations": "#3f6fa8",
+  "Housing": "#c9852a",
+  "Emergency Management": "#a63b3b",
+  "Public Health": "#1f8f8f",
+  "Sports & Culture": "#a5762f",
+  "Trade & Commerce": "#5a4a8f",
+  "Immigration": "#b3542a",
+  "Energy & Environment": "#4a7a3d",
+  "Agriculture & Environment": "#6f8f2a",
+  "Cybersecurity": "#2a5f8f",
+  "Government Reform": "#737373",
+  "Elections": "#9c2f63",
+  "Banking & Finance": "#8a6816",
+  "Artificial Intelligence": "#1f9c8a",
+  "Federal Workforce": "#8f2a5f",
+  "Public Lands": "#3d6b4f",
+  "Science & Technology": "#2a4f8f",
+  "Budget & Taxes": "#7a3d1f",
+  "Government Funding": "#5a6a8a",
+  "Immigration Enforcement": "#b3542a",
+  "Transportation": "#2f6a8f",
+  "Gun Rights": "#7a3d3d",
+  "Campaign Finance": "#4a5a7a"
+};
+function getTopicColor(topic){ return TOPIC_COLORS[topic] || "#101a2b"; }
+
+function fmtDate(iso){
+  const d = new Date(iso+"T00:00:00");
+  return MONTH_NAMES[d.getMonth()].slice(0,3) + " " + d.getDate() + ", " + d.getFullYear();
+}
+
+let activeTimelineTopic = "All";
+const TL_MIN_DATE = new Date("2026-01-01T00:00:00");
+const TL_MAX_DATE = new Date("2026-07-03T00:00:00");
+
+function tlPercent(iso){
+  const d = new Date(iso+"T00:00:00");
+  const pct = (d - TL_MIN_DATE) / (TL_MAX_DATE - TL_MIN_DATE) * 100;
+  return Math.min(100, Math.max(0, pct));
+}
+
+function renderTimelinePills(){
+  const uniqueTopics = ["All", ...new Set(timelineOrders.map(o=>o.topic))];
+  const wrap = document.getElementById('timelinePills');
+  wrap.innerHTML = uniqueTopics.map(t=>{
+    const swatch = t === "All" ? "var(--navy)" : getTopicColor(t);
+    return `<button class="tl-pill ${t===activeTimelineTopic?'active':''}" data-topic="${t}">
+      <span class="swatch" style="background:${swatch}"></span>${t}
+    </button>`;
+  }).join('');
+  wrap.querySelectorAll('.tl-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeTimelineTopic = btn.dataset.topic;
+      renderTimelinePills();
+      renderScrubber();
+      renderTimelineList();
+    });
+  });
+}
+
+function renderScrubber(){
+  const track = document.getElementById('scrubberTrack');
+  let html = '<div class="scrubber-axis"></div>';
+  for(let m=0; m<=6; m++){
+    const monthDate = new Date(2026, m, 1);
+    const pct = tlPercent(monthDate.toISOString().slice(0,10));
+    html += `<div class="scrubber-tick" style="left:${pct}%"></div>`;
+    html += `<div class="scrubber-tick-label" style="left:${pct}%">${MONTH_NAMES[m].slice(0,3)}</div>`;
+  }
+  // stack same-day nodes so they don't fully overlap
+  const byDate = {};
+  timelineOrders.forEach(o=>{ (byDate[o.date] = byDate[o.date] || []).push(o); });
+  Object.values(byDate).forEach(group=>{
+    group.forEach((o,i)=>{
+      o.__offset = (i - (group.length-1)/2) * 15;
+    });
+  });
+  timelineOrders.forEach(o=>{
+    const pct = tlPercent(o.date);
+    const dimmed = activeTimelineTopic !== "All" && o.topic !== activeTimelineTopic;
+    html += `<div class="tl-node ${o.detailed?'detailed':''} ${dimmed?'dimmed':''}"
+      style="left:${pct}%;top:${48+o.__offset}px;background:${getTopicColor(o.topic)}"
+      data-eo="${o.eo}" data-title="${o.title.replace(/"/g,'&quot;')}" data-date="${fmtDate(o.date)}"
+      onclick="if(!window.__tlDragged) openOrderModal('${o.eo}')"
+      onmouseenter="showTlTooltip(event,this)" onmousemove="moveTlTooltip(event)" onmouseleave="hideTlTooltip()"
+    ></div>`;
+  });
+  track.innerHTML = html;
+}
+
+function renderTimelineList(){
+  const container = document.getElementById('timelineContainer');
+  const sorted = [...timelineOrders].sort((a,b)=> a.date.localeCompare(b.date));
+  let html = '<div class="timeline-wrap">';
+  let currentMonth = "";
+  let visibleCount = 0;
+  sorted.forEach(o=>{
+    const d = new Date(o.date+"T00:00:00");
+    const monthLabel = MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+    if(monthLabel !== currentMonth){
+      html += `<h3 class="month-header">${monthLabel}</h3>`;
+      currentMonth = monthLabel;
+    }
+    const dimmed = activeTimelineTopic !== "All" && o.topic !== activeTimelineTopic;
+    if(!dimmed) visibleCount++;
+    html += `
+    <div class="tl-item ${o.detailed ? 'detailed' : ''} ${dimmed ? 'dimmed' : ''}" onclick="openOrderModal('${o.eo}')">
+      <div class="tl-head">
+        <span class="tl-date">${fmtDate(o.date)}</span>
+        <span class="eo-badge">EO ${o.eo}</span>
+        <span class="topic-tag" style="border-color:${getTopicColor(o.topic)};color:${getTopicColor(o.topic)}">${o.topic}</span>
+      </div>
+      <h4 class="tl-title">${o.title}</h4>
+      <p class="tl-blurb">${o.blurb}</p>
+      <div class="tl-footer">
+        <a class="tl-link" href="${o.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Federal Register text →</a>
+        ${o.detailed ? `<span class="tl-full-link">Full breakdown available →</span>` : '<span style="font-size:11.5px;color:var(--ink-dim);">Click for details →</span>'}
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  container.innerHTML = html;
+  const label = activeTimelineTopic === "All"
+    ? timelineOrders.length + ' orders since Jan 2026'
+    : visibleCount + ' of ' + timelineOrders.length + ' orders — ' + activeTimelineTopic;
+  document.getElementById('resultCount').textContent = label;
+}
+
+function attachScrubberDrag(){
+  const outer = document.getElementById('scrubberOuter');
+  let isDown = false, startX = 0, startScroll = 0, moved = 0;
+  outer.onmousedown = (e)=>{
+    isDown = true; moved = 0; window.__tlDragged = false;
+    outer.classList.add('dragging');
+    startX = e.pageX; startScroll = outer.scrollLeft;
+  };
+  window.addEventListener('mousemove', (e)=>{
+    if(!isDown) return;
+    const dx = e.pageX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    if(moved > 6) window.__tlDragged = true;
+    outer.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener('mouseup', ()=>{
+    if(isDown){ isDown = false; outer.classList.remove('dragging'); }
+    setTimeout(()=>{ window.__tlDragged = false; }, 50);
+  });
+}
+
+function showTlTooltip(e, el){
+  const tip = document.getElementById('tlTooltip');
+  tip.innerHTML = `<span class="tt-date">${el.dataset.date}</span><b>${el.dataset.title}</b>`;
+  tip.style.display = 'block';
+  moveTlTooltip(e);
+}
+function moveTlTooltip(e){
+  const tip = document.getElementById('tlTooltip');
+  let x = e.clientX + 16, y = e.clientY + 16;
+  if(x + 270 > window.innerWidth) x = e.clientX - 276;
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+function hideTlTooltip(){
+  document.getElementById('tlTooltip').style.display = 'none';
+}
+
+function renderTimeline(){
+  renderTimelinePills();
+  renderScrubber();
+  renderTimelineList();
+  attachScrubberDrag();
+}
+
+function openOrderModal(eo){
+  const detailed = orders.find(o=>o.eo===eo);
+  const t = timelineOrders.find(o=>o.eo===eo);
+  const modal = document.getElementById('modalContent');
+  if(detailed){
+    modal.innerHTML = `
+      <div class="modal-meta">
+        <span class="eo-badge">EO ${detailed.eo}</span>
+        <span class="topic-tag" style="border-color:${getTopicColor(detailed.topic)};color:${getTopicColor(detailed.topic)}">${detailed.topic}</span>
+      </div>
+      <h3>${detailed.title}</h3>
+      <div class="modal-date">Signed ${detailed.signed} · Published ${detailed.published}</div>
+      <p class="modal-blurb">${detailed.summary}</p>
+      <div class="modal-actions">
+        <button class="tl-full-link" style="cursor:pointer;" onclick="closeOrderModal();goToOrder('${detailed.eo}')">View full analysis & implementation status →</button>
+      </div>`;
+  } else if(t){
+    modal.innerHTML = `
+      <div class="modal-meta">
+        <span class="eo-badge">EO ${t.eo}</span>
+        <span class="topic-tag" style="border-color:${getTopicColor(t.topic)};color:${getTopicColor(t.topic)}">${t.topic}</span>
+      </div>
+      <h3>${t.title}</h3>
+      <div class="modal-date">Published in Federal Register ${fmtDate(t.date)}</div>
+      <p class="modal-blurb">${t.blurb}</p>
+      <div class="modal-actions">
+        <a class="source-link" href="${t.url}" target="_blank" rel="noopener">Read the full text on Federal Register →</a>
+      </div>
+      <p style="font-size:12px;color:var(--ink-dim);margin-top:16px;">This order hasn't gotten the full supporters/critics/implementation treatment yet — only the 10 most recent orders have — but you can read the primary source above.</p>`;
+  }
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeOrderModal(){
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') closeOrderModal();
+});
+
+// ---- Bills & Laws (119th Congress, 2025-2026) ----
+const bills = [
+  {
+    id:"hr1", number:"H.R. 1", title:"One Big Beautiful Bill Act",
+    topic:"Budget & Taxes",
+    url:"https://www.congress.gov/bill/119th-congress/house-bill/1",
+    houseVote:"218–214 (Jul 3, 2025)", senateVote:"51–50, VP tiebreak (Jul 1, 2025)",
+    signed:"Signed July 4, 2025 (Public Law 119-21)",
+    status:"enacted", statusLabel:"Signed Into Law",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pass"},{name:"President",state:"pass"}],
+    summary:"A sweeping budget-reconciliation law bundling tax-cut extensions, new Medicaid work requirements, expanded immigration-enforcement funding, and clean-energy tax-credit rollbacks into one package, passed on party-line votes.",
+    why:"It's the single largest law shaping this administration's domestic agenda, and many of its provisions phase in on a rolling schedule through 2026 and 2027 — which is why its effects are still becoming visible well after signing.",
+    supporters:"Republicans frame it as delivering permanent tax cuts, more border funding, and Medicaid \"accountability\" through work requirements.",
+    critics:"Democrats and health-policy researchers point to CBO estimates of roughly $1 trillion in federal Medicaid/CHIP cuts and more than 10 million additional uninsured Americans by 2034, with the largest coverage losses landing after the 2026 midterms.",
+    statusTarget:"FMAP Medicaid-expansion incentive sunset: Jan 1, 2026. Medicaid eligibility narrows for certain non-citizens: Oct 1, 2026. Work requirements (80 hrs/month): begin Jan 2027.",
+    statusDetail:"The FMAP sunset already took effect January 1, 2026. The non-citizen eligibility narrowing is scheduled for October 1, 2026 — not yet in effect. The work-requirement rollout, the largest single piece of the Medicaid savings, doesn't begin until 2027."
+  },
+  {
+    id:"hr22", number:"H.R. 22", title:"SAVE Act",
+    topic:"Elections",
+    url:"https://www.congress.gov/bill/119th-congress/house-bill/22",
+    houseVote:"218–213 (Feb 11, 2026)", senateVote:"Blocked as DHS-bill amendment (Jun 2026)",
+    signed:null,
+    status:"failed", statusLabel:"Failed in Senate",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"fail"},{name:"President",state:"pending"}],
+    summary:"Would require documentary proof of U.S. citizenship to register to vote in federal elections and require states to remove noncitizens from voter rolls.",
+    why:"This was the administration's top legislative priority on elections for 2026, and its Senate defeat — with four Republicans joining Democrats — is a rare case of a bill failing despite direct presidential pressure.",
+    supporters:"Backers say it closes a gap that lets ineligible voters register, framing it as a basic integrity safeguard.",
+    critics:"Voting-rights groups (Brennan Center, League of Women Voters) warn documentary proof-of-citizenship rules risk disenfranchising eligible citizens who lack easy access to a birth certificate or passport — married women who changed their name are the most commonly cited example.",
+    statusTarget:"No further scheduled action after the June 2026 Senate defeat.",
+    statusDetail:"Four Republican senators — Murkowski, McConnell, Collins, and Tillis — joined all Democrats to strip the SAVE Act out of the DHS funding bill it was attached to. It remains a live political flashpoint: the President has since tied his signature on an unrelated bipartisan housing bill to Congress passing similar voter-ID legislation (see the ROAD to Housing Act below)."
+  },
+  {
+    id:"hr7148", number:"H.R. 7148", title:"Consolidated Appropriations Act, 2026",
+    topic:"Government Funding",
+    url:"https://www.congress.gov/bill/119th-congress/house-bill/7148",
+    houseVote:"341–88", senateVote:"Passed",
+    signed:"Signed February 3, 2026",
+    status:"enacted", statusLabel:"Signed Into Law",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pass"},{name:"President",state:"pass"}],
+    summary:"Funds five of the twelve annual federal spending bills for FY2026 — Defense, Labor-HHS-Education, Transportation-HUD, Financial Services, and State/National Security — plus a short-term stopgap for DHS.",
+    why:"Bundled appropriations bills like this are the routine, unglamorous machinery that keeps most of government funded; they rarely make headlines the way shutdown fights do, but they're what a functioning Congress mostly looks like.",
+    supporters:"A broadly bipartisan 341–88 House vote reflects general support for keeping the government funded, though some members from both parties objected to specific spending levels or priorities.",
+    critics:"Some fiscal conservatives objected to overall spending levels; some progressives objected to funding priorities within individual titles.",
+    statusTarget:"Funds the covered agencies through the end of FY2026 (September 30, 2026).",
+    statusDetail:"Enacted and in effect. The remaining FY2026 appropriations bills — including DHS — were negotiated separately (see H.R. 7744 below)."
+  },
+  {
+    id:"hr7744", number:"H.R. 7744", title:"Department of Homeland Security Appropriations Act, 2026",
+    topic:"Government Funding",
+    url:"https://www.congress.gov/bill/119th-congress/house-bill/7744",
+    houseVote:"220–207", senateVote:"Passed",
+    signed:"Signed April 30, 2026",
+    status:"enacted", statusLabel:"Signed Into Law",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pass"},{name:"President",state:"pass"}],
+    summary:"Ends the record 76-day partial shutdown of DHS by funding TSA, FEMA, the Coast Guard, and most other DHS operations for FY2026 — while deliberately excluding ICE and CBP, which were funded separately.",
+    why:"This was the longest government shutdown in U.S. history. Splitting ICE/CBP out from the rest of DHS funding was the mechanism that broke the impasse, setting up the separate Secure America Act fight below.",
+    supporters:"Republicans said Democrats prolonged the shutdown by targeting ICE/CBP funding specifically; passing the rest of DHS funding restored pay to tens of thousands of furloughed TSA, FEMA, and Coast Guard employees.",
+    critics:"Democrats said they withheld support for ICE/CBP funding specifically to seek accountability measures after fatal incidents involving federal agents during immigration enforcement operations.",
+    statusTarget:"Funds covered DHS components through FY2026.",
+    statusDetail:"Enacted and in effect; ended the shutdown for most DHS employees. ICE and CBP funding was handled in a separate bill (S. 2, below)."
+  },
+  {
+    id:"s2", number:"S. 2", title:"Secure America Act",
+    topic:"Immigration Enforcement",
+    url:"https://www.congress.gov/bill/119th-congress/senate-bill/2",
+    houseVote:"214–212", senateVote:"52–47 (Murkowski only GOP no)",
+    signed:"Signed June 10, 2026",
+    status:"enacted", statusLabel:"Signed Into Law",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pass"},{name:"President",state:"pass"}],
+    summary:"A budget-reconciliation bill providing roughly $70 billion for ICE and Border Patrol operations through FY2029, passed on a near party-line vote using the filibuster-proof reconciliation process.",
+    why:"This is the second major cash infusion to ICE/CBP in under a year, passed specifically to resolve the DHS funding standoff above — without the accountability conditions Democrats had sought.",
+    supporters:"The administration and congressional Republicans say sustained, multi-year funding is necessary for immigration enforcement and border-security operations.",
+    critics:"Immigration and civil-liberties groups argue the bill bypassed the accountability measures Democrats wanted attached after a fatal CBP shooting during protests, and note the agencies were already sitting on unspent funds from the prior year's reconciliation bill.",
+    statusTarget:"Provides lump-sum ICE/CBP funding through September 30, 2029.",
+    statusDetail:"Enacted and in effect. Passed via reconciliation, which bars a Senate filibuster but restricts what can be included to provisions with a direct budgetary effect."
+  },
+  {
+    id:"hr6644", number:"H.R. 6644", title:"21st Century ROAD to Housing Act",
+    topic:"Housing",
+    url:"https://www.congress.gov/bill/119th-congress/house-bill/6644",
+    houseVote:"358–32", senateVote:"85–5",
+    signed:null,
+    status:"awaiting-signature", statusLabel:"Awaiting President's Signature",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pass"},{name:"President",state:"pending"}],
+    summary:"The largest federal housing-affordability package in decades: bans large corporate investors (350+ homes) from buying more single-family homes, streamlines environmental review for infill housing, funds \"pattern book\" pre-approved designs, and eases manufactured-housing rules.",
+    why:"It passed with veto-proof, bipartisan margins in both chambers — the real suspense isn't whether Congress supports it, but whether the President will sign it, veto it, or let it become law automatically.",
+    supporters:"Backers from both parties, including Sen. Elizabeth Warren (D) and Sen. Tim Scott (R), point to an estimated nationwide shortage of 4+ million housing units and call this the first major federal housing action in 30 years.",
+    critics:"Some free-market economists warn the corporate-investor ban could backfire by discouraging investors who renovate and return homes to the market, since institutional investors hold only about 3% of the single-family rental market nationally.",
+    statusTarget:"Constitutional 10-day clock (Article I, Section 7) for presidential action runs out July 7, 2026.",
+    statusDetail:"President Trump canceled a planned June 24 signing ceremony, saying he wants the SAVE Act's voter-ID provisions passed first. Speaker Johnson has said Trump won't veto it. If the President neither signs nor vetoes a bill within 10 days (Sundays excepted) while Congress is in session, it becomes law automatically without his signature — that window closes July 7, 2026, days from now."
+  },
+  {
+    id:"hr8870", number:"H.R. 8870", title:"BUILD America 250 Act",
+    topic:"Transportation",
+    url:"https://www.congress.gov/bill/119th-congress/house-bill/8870",
+    houseVote:"Committee vote 62–2 (May 22, 2026)", senateVote:"No companion bill yet",
+    signed:null,
+    status:"pending", statusLabel:"Pending in Committee",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pending"},{name:"Senate",state:"pending"},{name:"President",state:"pending"}],
+    summary:"A five-year, $580 billion reauthorization of federal highway, transit, and rail programs, needed before the current authorization (from the 2021 infrastructure law) expires September 30, 2026.",
+    why:"This is genuinely bipartisan, must-pass legislation — the kind of bill that rarely generates polarized coverage precisely because there's little disagreement, which is itself worth noting given how much attention the more contentious bills on this list get.",
+    supporters:"Most committee members from both parties back moving it forward given the funding cliff; industry groups want certainty before authorization lapses.",
+    critics:"Some transit and rail advocates argue the House draft underfunds transit and rail relative to highway spending.",
+    statusTarget:"Current surface-transportation authorization expires September 30, 2026.",
+    statusDetail:"Advanced out of the House Transportation & Infrastructure Committee on a bipartisan 62–2 vote; has not yet had a full House floor vote. The Senate has not released its own version. Both chambers need to pass and reconcile a bill before the September 30 deadline."
+  }
+];
+
+function stageTrackerHtml(stages){
+  return `<div class="stage-tracker">` + stages.map(s=>{
+    const icon = s.state === 'pass' ? '✓' : s.state === 'fail' ? '✕' : '';
+    return `<div class="stage ${s.state}">
+      <div class="stage-dot">${icon}</div>
+      <div class="stage-label">${s.name}</div>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function billCardHtml(b, idx){
+  return `
+  <article class="card" id="bill-${b.id}">
+    <div class="card-meta">
+      <span class="bill-badge">${b.number}</span>
+      <span class="topic-tag" style="border-color:${getTopicColor(b.topic)};color:${getTopicColor(b.topic)}">${b.topic}</span>
+    </div>
+    <h2>${b.title}</h2>
+    <div class="vote-line">House ${b.houseVote} &nbsp;·&nbsp; Senate ${b.senateVote}${b.signed ? ' &nbsp;·&nbsp; ' + b.signed : ''}</div>
+    ${stageTrackerHtml(b.stages)}
+    <p class="summary" style="margin-top:14px;">${b.summary}</p>
+    <div class="why"><b>Why it matters:</b> ${b.why}</div>
+    <div class="stance-wrap" id="billstance-${idx}">
+      <div class="stance">
+        <div class="col supporters"><span class="col-label">Supporters say</span>${b.supporters}</div>
+        <div class="col critics"><span class="col-label">Critics say</span>${b.critics}</div>
+      </div>
+    </div>
+    <div class="impl-wrap" id="billstatus-${idx}">
+      <div class="impl-box">
+        <div class="impl-row"><span class="impl-label">Where it stands</span><span class="status-pill status-${b.status}">${b.statusLabel}</span></div>
+        <div class="impl-row"><span class="impl-label">Key date(s)</span>${b.statusTarget}</div>
+        <p class="impl-detail">${b.statusDetail}</p>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-buttons">
+        <button class="toggle-btn" onclick="toggleWrap('billstance-${idx}', this)">Where people stand <span class="arrow">▾</span></button>
+        <button class="toggle-btn status-btn status-${b.status}" onclick="toggleWrap('billstatus-${idx}', this)">Status — ${b.statusLabel} <span class="arrow">▾</span></button>
+      </div>
+      <a class="source-link" href="${b.url}" target="_blank" rel="noopener">Read on Congress.gov →</a>
+    </div>
+  </article>`;
+}
+
+function renderBills(){
+  const feed = document.getElementById('billsFeed');
+  feed.innerHTML = bills.map((b,idx)=> billCardHtml(b, idx)).join('');
+}
+
+// ---- Courts (Supreme Court, October Term 2025) ----
+const cases = [
+  {
+    id:"vos-selections", docket:"Nos. 24-1287 & 25-250", title:"Learning Resources, Inc. v. Trump (consol. with Trump v. V.O.S. Selections)",
+    topic:"Trade & Commerce",
+    url:"https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf",
+    argued:"November 5, 2025", decided:"February 20, 2026", vote:"6–3", majority:"Chief Justice Roberts", crossover:true,
+    summary:"Ruled that the International Emergency Economic Powers Act (IEEPA) does not give the President authority to impose tariffs, striking down both the \"reciprocal\" tariffs and the fentanyl-related tariffs on Canada, Mexico, and China.",
+    why:"This forced the administration to look for other legal authority to keep tariffs in place — the tariff-related executive orders in the Timeline from late February 2026 onward were issued five days after this ruling, in direct response to it.",
+    decidedTxt:"That IEEPA's power to \"regulate... importation\" doesn't include the power to impose tariffs, because tariffs function as a form of taxation the Constitution reserves to Congress.",
+    notDecidedTxt:"Whether tariffs imposed under other statutes (like Section 232 or Section 301, which give the President more explicit tariff authority) are valid — those remain unaffected and are the likely route forward for the administration.",
+    supporters:"Importers, retailers, and separation-of-powers advocates across the spectrum welcomed the ruling as reining in the use of emergency powers for tax-like measures Congress never authorized.",
+    critics:"The administration and tariff supporters argued the ruling ties the President's hands on rapid-response trade actions, and said it would pursue a new global tariff under different legal authority in response.",
+    crosslinks:[{label:"EO 14388 — Continuing De Minimis Suspension →", eo:"14388"},{label:"EO 14389 — Ending Certain Tariff Actions →", eo:"14389"}]
+  },
+  {
+    id:"barbara", docket:"No. 25-365", title:"Trump v. Barbara",
+    topic:"Immigration Enforcement",
+    url:"https://www.supremecourt.gov/opinions/25pdf/25-365_4hdj.pdf",
+    argued:"April 1, 2026", decided:"June 30, 2026", vote:"6–3 on outcome (5–4 on constitutional rationale)", majority:"Chief Justice Roberts", crossover:true,
+    summary:"Struck down the Day-1 executive order that sought to deny automatic citizenship to children born in the U.S. to undocumented or temporary-visa parents, holding the 14th Amendment's Citizenship Clause covers them.",
+    why:"One of the most consequential constitutional rulings of the term — it resolves a 14th Amendment question that's been settled law for over a century, and it came from a conservative-majority Court ruling against the administration on constitutional grounds.",
+    decidedTxt:"That children born on U.S. soil to parents who are undocumented or on temporary visas are \"subject to the jurisdiction\" of the U.S. and are citizens at birth.",
+    notDecidedTxt:"The 6-3 vote to strike the order splits differently (5-4) on the underlying constitutional reasoning — so the exact scope of the \"jurisdiction\" question isn't unanimous even among justices in the majority on the outcome.",
+    supporters:"Immigrant-rights groups and constitutional scholars across much of the political spectrum called it a straightforward application of settled 14th Amendment text.",
+    critics:"The administration maintains the clause was intended to apply only to children of freed slaves, not children of noncitizens, and has signaled it may pursue the issue through other means.",
+    crosslinks:[{label:"Overturns the birthright-citizenship executive order signed January 2025."}]
+  },
+  {
+    id:"slaughter", docket:"No. 25-332", title:"Trump v. Slaughter",
+    topic:"Government Reform",
+    url:"https://www.supremecourt.gov/opinions/25pdf/25-332_qn12.pdf",
+    argued:null, decided:"June 29, 2026", vote:"6–3", majority:"Chief Justice Roberts", crossover:false,
+    summary:"Upheld Trump's without-cause firing of FTC Commissioner Rebecca Slaughter, overturning the 91-year-old Humphrey's Executor precedent that had protected independent agency commissioners from removal without cause.",
+    why:"A fundamental change in how much control a president has over agencies Congress designed to be independent (FTC, SEC, NLRB, and more) — a structural shift in separation of powers that will outlast this administration.",
+    decidedTxt:"That \"for cause\" removal protections for FTC commissioners violate separation of powers, so the President can remove them at will.",
+    notDecidedTxt:"Whether the same logic applies to every independent agency without exception — the Federal Reserve's unique status was explicitly left for a separate ruling (see Trump v. Cook below).",
+    supporters:"Backers of the \"unitary executive\" theory argue elected presidents, not unaccountable commissioners, should control the executive branch.",
+    critics:"Former officials across administrations warn this removes a check that has historically insulated regulators from political pressure, regardless of which party holds the White House.",
+    crosslinks:[{label:"Compare with Trump v. Cook below — the Court treated the Federal Reserve differently."}]
+  },
+  {
+    id:"cook", docket:"No. 25A312 (emergency docket)", title:"Trump v. Cook",
+    topic:"Banking & Finance",
+    url:"https://www.supremecourt.gov/opinions/25pdf/25a312_5468.pdf",
+    argued:null, decided:"June 29, 2026", vote:"5–4", majority:"Per curiam — Roberts and Kavanaugh joined Sotomayor, Kagan, and Jackson", crossover:true,
+    summary:"Blocked, for now, Trump's attempted firing of Federal Reserve Governor Lisa Cook, ruling she's entitled to notice and a chance to respond to the charges against her before removal — but left open whether she can ultimately be removed.",
+    why:"The narrowest and most cross-ideological ruling in this batch, suggesting the Court sees the Fed as structurally different from agencies like the FTC — a distinction that matters enormously for the Fed's independence from politics.",
+    decidedTxt:"That Cook could not be removed without any notice or opportunity to respond, and that she stays in her seat while her case continues.",
+    notDecidedTxt:"Whether the President can ultimately fire a Fed Governor at all — that larger question remains unresolved.",
+    supporters:"Economists and former Fed officials of both parties welcomed the outcome as preserving the Fed's independence from short-term political pressure, at least for now.",
+    critics:"The administration argues the President should have the same removal authority over the Fed as over any other agency head, per the logic of Slaughter.",
+    crosslinks:[{label:"Contrast with Trump v. Slaughter above."}]
+  },
+  {
+    id:"callais", docket:"No. 24-109", title:"Louisiana v. Callais",
+    topic:"Elections",
+    url:"https://www.supremecourt.gov/opinions/25pdf/24-109_21o3.pdf",
+    argued:"October 15, 2025", decided:"April 29, 2026", vote:"6–3", majority:"Justice Alito", crossover:false,
+    summary:"Ruled that a Louisiana congressional map drawn to include a second majority-Black district was an unconstitutional racial gerrymander, significantly raising the bar for future Voting Rights Act Section 2 claims.",
+    why:"Widely described as gutting what remained of the 1965 Voting Rights Act's protections against racial vote dilution — it immediately triggered redistricting fights in other Southern states.",
+    decidedTxt:"That plaintiffs relying on VRA Section 2 to justify race-conscious redistricting must now also prove the state was motivated by race rather than partisanship — a much harder evidentiary bar.",
+    notDecidedTxt:"The ruling didn't formally strike down Section 2 of the Voting Rights Act itself, so it remains on the books, just much harder to use.",
+    supporters:"The majority and its backers frame this as correcting an approach to redistricting that itself required unconstitutional race-based line-drawing.",
+    critics:"Civil-rights groups and the dissenting justices say it strips away one of the last effective tools for protecting minority representation in Congress and state legislatures.",
+    crosslinks:[{label:"Sets up Allen v. Caster below."}]
+  },
+  {
+    id:"caster", docket:"No. 25-243 (emergency docket)", title:"Allen v. Caster",
+    topic:"Elections",
+    url:"https://www.supremecourt.gov/opinions/25pdf/25-243_f20h.pdf",
+    argued:null, decided:"May 11, 2026", vote:"6–3 (3 dissents)", majority:"Per curiam", crossover:false,
+    summary:"Let Alabama revert to its 2023 congressional map — previously struck down by lower courts as discriminatory — eliminating a second majority-Black district for the 2026 elections, applying the Callais precedent.",
+    why:"The first major real-world consequence of Callais, directly changing which map Alabama used for the 2026 midterm primaries and likely costing Alabama a Black-held congressional seat.",
+    decidedTxt:"That Alabama could use its 2023 map for the 2026 elections despite a lower court's discrimination finding.",
+    notDecidedTxt:"The underlying merits of whether the map is discriminatory weren't fully resolved on this emergency posture — the decision addressed which map applies for the immediate election cycle.",
+    supporters:"Alabama Republican officials say the state should draw its own maps without a decade of federal court oversight.",
+    critics:"Three dissenting justices and voting-rights groups said the Court rewarded the state's defiance of the lower court and added to election chaos just months before voting.",
+    crosslinks:[{label:"Direct sequel to Louisiana v. Callais above."}]
+  },
+  {
+    id:"watson", docket:"No. 24-1260", title:"Watson v. Republican National Committee",
+    topic:"Elections",
+    url:"https://www.supremecourt.gov/opinions/25pdf/24-1260_g3cn.pdf",
+    argued:"March 23, 2026", decided:"June 29, 2026", vote:"5–4", majority:"Justice Barrett, joined by Roberts, Sotomayor, Kagan, and Jackson", crossover:true,
+    summary:"Upheld Mississippi's law counting mail ballots postmarked by Election Day but received up to five days later, rejecting the RNC's argument that federal law requires all ballots to arrive by Election Day.",
+    why:"This was the RNC's own case, brought to challenge grace-period laws that exist in 29 states (including for military and overseas voters) — and it lost, in an opinion written by one of the Court's more conservative justices.",
+    decidedTxt:"That federal Election Day statutes set the day ballots must be cast, not the day they must be received, leaving states free to count late-arriving-but-timely-postmarked ballots.",
+    notDecidedTxt:"Whether any individual state's specific grace-period window (Mississippi's is 5 days; others vary) is itself required, or could be shortened by a state legislature — that remains a state policy choice.",
+    supporters:"Election administrators, military and overseas voter advocates, and most state election officials support grace periods as a practical accommodation for mail delays.",
+    critics:"The RNC and other Republican officials argue ballot counting should conclude on a clear, uniform Election Day to reduce uncertainty and litigation.",
+    crosslinks:[]
+  },
+  {
+    id:"wolford", docket:"No. 24-1046", title:"Wolford v. Lopez",
+    topic:"Gun Rights",
+    url:"https://www.supremecourt.gov/opinions/25pdf/24-1046_nmio.pdf",
+    argued:"January 20, 2026", decided:"June 25, 2026", vote:"6–3", majority:"Majority opinion", crossover:false,
+    summary:"Struck down a Hawaii law that required concealed-carry permit holders to get a property owner's explicit consent before bringing a gun onto private property open to the public, like a gas station or restaurant.",
+    why:"The ruling affects similar laws in California, Maryland, New York, and New Jersey, and continues the Court's post-2022 pattern of striking down state gun regulations that lack a close historical analog.",
+    decidedTxt:"That requiring affirmative consent before carrying on semi-public private property places an unconstitutional burden on the Second Amendment right to bear arms.",
+    notDecidedTxt:"Property owners can still individually bar firearms from their premises — the ruling struck down the default rule requiring advance permission, not an owner's right to post a no-guns policy.",
+    supporters:"Gun-rights groups say the ruling restores a sensible default (carry unless posted otherwise) consistent with how most states already operate.",
+    critics:"Gun-safety advocates and the affected states argue the ruling strips them of tools to manage where concealed weapons appear in commonly visited public-facing spaces.",
+    crosslinks:[]
+  },
+  {
+    id:"nrsc", docket:"No. 24-621", title:"National Republican Senatorial Committee v. FEC",
+    topic:"Campaign Finance",
+    url:"https://www.supremecourt.gov/opinions/25pdf/24-621_h315.pdf",
+    argued:"December 9, 2025", decided:"June 30, 2026", vote:"6–3", majority:"Justice Kavanaugh", crossover:false,
+    summary:"Struck down federal limits on how much political parties can spend in coordination with their own candidates, overturning a 2001 precedent (FEC v. Colorado Republican Federal Campaign Committee).",
+    why:"Removes one of the last remaining coordinated-spending limits in federal campaign finance law, meaning parties can now spend unlimited amounts working directly with their candidates' campaigns, not just independently of them.",
+    decidedTxt:"That coordinated-spending limits between parties and candidates violate the First Amendment.",
+    notDecidedTxt:"Limits on individual contributions to candidates and parties themselves were not before the Court and remain in place.",
+    supporters:"Both national party committees (which brought the case together in a rare bipartisan-litigant pairing) argued parties should be able to support their own nominees without artificial spending caps.",
+    critics:"Campaign finance reform advocates warn this further concentrates spending power in party leadership and erodes remaining guardrails from the post-Watergate campaign finance system.",
+    crosslinks:[]
+  }
+];
+
+function caseMetaLine(c){
+  let parts = [];
+  if(c.argued) parts.push('Argued ' + c.argued);
+  parts.push('Decided ' + c.decided);
+  parts.push('Vote: ' + c.vote);
+  if(c.majority) parts.push(c.majority);
+  return parts.join(' &nbsp;·&nbsp; ');
+}
+
+function caseCardHtml(c, idx){
+  const color = getTopicColor(c.topic);
+  const relatedHtml = (c.crosslinks && c.crosslinks.length) ? `
+      <div class="case-related">
+        <span class="impl-label">Related on this site</span><br>
+        ${c.crosslinks.map(cl => cl.eo
+          ? `<a class="tl-link" href="#" onclick="event.stopPropagation();goToOrder('${cl.eo}');return false;">${cl.label}</a>`
+          : `<span style="font-size:12.5px;color:var(--ink-dim);">${cl.label}</span>`
+        ).join('')}
+      </div>` : '';
+  return `
+  <article class="card case-card" id="case-${c.id}">
+    <div class="card-meta">
+      <span class="case-badge">${c.docket}</span>
+      <span class="topic-tag" style="border-color:${color};color:${color}">${c.topic}</span>
+      ${c.crossover ? '<span class="crossover-tag">Not along party lines</span>' : ''}
+    </div>
+    <h2>${c.title}</h2>
+    <div class="vote-line">${caseMetaLine(c)}</div>
+    <p class="summary">${c.summary}</p>
+    <div class="why"><b>Why it matters:</b> ${c.why}</div>
+    <div class="stance-wrap" id="casestance-${idx}">
+      <div class="stance">
+        <div class="col supporters"><span class="col-label">Supporters say</span>${c.supporters}</div>
+        <div class="col critics"><span class="col-label">Critics say</span>${c.critics}</div>
+      </div>
+    </div>
+    <div class="impl-wrap" id="casedecided-${idx}">
+      <div class="impl-box">
+        <div class="impl-row"><span class="impl-label">What it decided</span>${c.decidedTxt}</div>
+        <div class="impl-row"><span class="impl-label">What it didn't decide</span>${c.notDecidedTxt}</div>
+        ${relatedHtml}
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-buttons">
+        <button class="toggle-btn" onclick="toggleWrap('casestance-${idx}', this)">Where people stand <span class="arrow">▾</span></button>
+        <button class="toggle-btn" onclick="toggleWrap('casedecided-${idx}', this)">What it decided <span class="arrow">▾</span></button>
+      </div>
+      <a class="source-link" href="${c.url}" target="_blank" rel="noopener">Read the opinion (PDF) →</a>
+    </div>
+  </article>`;
+}
+
+function renderCases(){
+  const feed = document.getElementById('courtsFeed');
+  feed.innerHTML = cases.map((c,idx)=> caseCardHtml(c, idx)).join('');
+}
+
+// Generic cross-link helpers shared by Agency Rules & State Pushback
+function goToCard(view, elId){
+  switchView(view);
+  setTimeout(()=>{
+    const el = document.getElementById(elId);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 50);
+}
+function crosslinkHtml(cl){
+  if(cl.eo) return `<a class="tl-link" href="#" onclick="event.stopPropagation();goToOrder('${cl.eo}');return false;">${cl.label}</a>`;
+  if(cl.bill) return `<a class="tl-link" href="#" onclick="event.stopPropagation();goToCard('bills','bill-${cl.bill}');return false;">${cl.label}</a>`;
+  if(cl.view && cl.elId) return `<a class="tl-link" href="#" onclick="event.stopPropagation();goToCard('${cl.view}','${cl.elId}');return false;">${cl.label}</a>`;
+  return `<span style="font-size:12.5px;color:var(--ink-dim);">${cl.label}</span>`;
+}
+
+// ---- Agency Rules & Rulemaking ----
+const agencyRules = [
+  {
+    id:"epa-endangerment", agency:"EPA", ruleType:"Final Rule",
+    title:"Rescission of the Greenhouse Gas Endangerment Finding",
+    topic:"Energy & Environment",
+    url:"https://www.epa.gov/regulations-emissions-vehicles-and-engines/final-rule-rescission-greenhouse-gas-endangerment",
+    metaLine:"Published February 18, 2026 &nbsp;·&nbsp; Effective immediately",
+    status:"contested", statusLabel:"Final — Being Challenged in Court",
+    stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+    summary:"EPA finalized the repeal of the 2009 Endangerment Finding — the scientific determination that greenhouse gases threaten public health — and eliminated the vehicle-emissions standards built on it. EPA calls it the largest deregulatory action in U.S. history.",
+    why:"This finding has been the legal foundation for nearly every federal climate regulation on cars, trucks, and power plants for 15 years. Without it, EPA loses its primary legal basis to regulate greenhouse gases under the Clean Air Act unless a court restores it or Congress acts.",
+    supporters:"The EPA and administration call the finding regulatory overreach that never should have applied to ordinary economic activity, and estimate the rescission saves over $1.3 trillion in compliance costs.",
+    critics:"24 states, 10 cities, 5 counties, and major environmental and public-health groups (Sierra Club, NRDC, Earthjustice, EDF) sued in the D.C. Circuit, arguing EPA ignored the scientific record and that the finding reflects settled science EPA can't simply reverse by memo.",
+    detail:"The consolidated legal challenges are pending before the D.C. Circuit Court of Appeals; no ruling has been issued yet.",
+    crosslinks:[{label:"EO 14386 — America's Beautiful Clean Coal Power Generation Fleet →", eo:"14386"}]
+  },
+  {
+    id:"opm-schedule-career", agency:"OPM", ruleType:"Final Rule",
+    title:"Schedule Policy/Career Final Rule",
+    topic:"Federal Workforce",
+    url:"https://www.opm.gov/policy-data-oversight/hiring-information/hiring-authorities/schedule-policycareer/",
+    metaLine:"Published February 5, 2026 &nbsp;·&nbsp; Effective March 9, 2026",
+    status:"contested", statusLabel:"Final — Being Challenged in Court",
+    stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+    summary:"OPM's final rule spells out how the Schedule Policy/Career reclassification works: which \"policy-influencing\" positions qualify, and that reclassified employees lose Merit System Protection Board appeal rights for removals, while keeping merit-based hiring and veterans' preference.",
+    why:"This is the regulatory machinery behind EO 14410, already on this site — the rule is what actually strips adverse-action protections in practice, agency by agency, position by position.",
+    supporters:"OPM frames it as closing a loophole where poor performers in policy-adjacent roles couldn't be removed, citing data that few federal supervisors believe they can fire underperformers under current rules.",
+    critics:"Federal employee unions call it a rebranded version of the 2020 \"Schedule F\" proposal and argue it converts merit-based civil servants into at-will political employees in all but name.",
+    detail:"AFGE, AFSCME, AFL-CIO, and PEER are suing on constitutional and Administrative Procedure Act grounds; every injunction won so far has been stayed on appeal, so the rule remains in effect while litigation continues.",
+    crosslinks:[{label:"EO 14410 — Implementing Schedule Policy/Career in the Excepted Service →", eo:"14410"}]
+  },
+  {
+    id:"epa-pfas", agency:"EPA", ruleType:"Proposed Rule",
+    title:"Rescinding PFAS Determinations & Extending PFOA/PFOS Deadlines",
+    topic:"Public Health",
+    url:"https://www.federalregister.gov/documents/2026/05/20/2026-10085/rescission-of-regulatory-determinations-and-removal-of-related-provisions-for-four-pfas-substances",
+    metaLine:"Proposed May 18–20, 2026 &nbsp;·&nbsp; Comment period open",
+    status:"too-early", statusLabel:"Proposed — Comment Period",
+    stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+    summary:"EPA proposed two rules: one would rescind drinking-water limits entirely for four \"forever chemicals\" (PFHxS, PFNA, GenX, and a PFBS mixture), and the other would give water systems two extra years — until 2031 — to meet the existing limits for PFOA and PFOS, the two most-studied PFAS chemicals.",
+    why:"PFAS are linked to cancer and other health risks and don't break down in the environment. This is a real test of how far EPA can weaken a Biden-era rule that set the first-ever national drinking-water limits for these chemicals.",
+    supporters:"Water utilities and some industry groups say the original 2024 rule set unrealistic costs and timelines for smaller water systems, especially for chemicals with less-established health data.",
+    critics:"Environmental and public-health groups, including Earthjustice, NRDC, and the Environmental Working Group, argue this violates the Safe Drinking Water Act's \"anti-backsliding\" provision, which limits how much EPA can weaken a protective standard once it's set.",
+    detail:"Litigation over the underlying 2024 rule is already ongoing, and EPA has moved to pause part of that litigation while this rescission proposal is pending; both environmental groups and industry are expected to sue over whatever EPA finalizes.",
+    crosslinks:[]
+  },
+  {
+    id:"cdc-acip-vaccine", agency:"CDC / ACIP", ruleType:"Schedule Update",
+    title:"2026 Childhood Immunization Schedule Update",
+    topic:"Public Health",
+    url:"https://www.cdc.gov/media/releases/2026/2026-cdc-acts-on-presidential-memorandum-to-update-childhood-immunization-schedule.html",
+    metaLine:"Adopted January 5, 2026 &nbsp;·&nbsp; Stayed by federal court March 16, 2026",
+    status:"contested", statusLabel:"Blocked by Court Order",
+    stages:[{name:"Proposed",state:"pass"},{name:"Adopted",state:"pass"},{name:"Court-Stayed",state:"fail"},{name:"Under Review",state:"pending"}],
+    summary:"CDC initially cut the universally-recommended childhood vaccine list from 18 to 11 diseases, moving shots like RSV, hepatitis A/B, flu, and COVID-19 to \"shared clinical decision-making\" status rather than blanket recommendations.",
+    why:"A federal court then froze the change in March, reverting to the May 2025 schedule and pausing the 13 new ACIP members HHS Secretary Kennedy had appointed. EO 14407, already on this site, directed CDC/ACIP to revisit the schedule again — so this fight isn't over.",
+    supporters:"HHS argues the U.S. recommends more vaccines than peer nations and that parents and doctors deserve more flexibility in timing and sequencing.",
+    critics:"Major medical associations and the Massachusetts federal court found the new ACIP members were improperly appointed and that the process short-circuited normal scientific review, risking lower vaccination rates if it proceeds.",
+    detail:"The stay is on appeal to the First Circuit; it's unclear whether ACIP currently has enough validly-seated members to act on EO 14407's review directive at all.",
+    crosslinks:[{label:"EO 14407 — Realigning U.S. Childhood Vaccine Recommendations →", eo:"14407"}]
+  },
+  {
+    id:"dol-contractor", agency:"DOL", ruleType:"Proposed Rule",
+    title:"Employee or Independent Contractor Status Under the FLSA",
+    topic:"Labor Relations",
+    url:"https://www.dol.gov/agencies/whd/flsa/misclassification/2026rulemaking",
+    metaLine:"Proposed February 26, 2026 &nbsp;·&nbsp; Comment period closed April 28, 2026",
+    status:"too-early", statusLabel:"Proposed — Awaiting Final Rule",
+    stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+    summary:"DOL proposed rescinding the 2024 independent-contractor test and replacing it with a more employer-friendly standard closer to the one used in 2021 — affecting who legally counts as an employee (with overtime and benefits protections) versus a contractor (without them).",
+    why:"This single definitional change ripples across gig platforms, trucking, construction, and freelance work nationwide — it decides who's entitled to minimum wage, overtime, and FMLA protections without Congress passing any new law.",
+    supporters:"Business and gig-platform groups say the 2024 rule created costly uncertainty and that a clearer, precedent-based standard helps companies and independent workers who prefer flexibility alike.",
+    critics:"Worker-advocacy groups argue the proposed standard makes it easier to misclassify employees as contractors, cutting them off from overtime pay, unemployment insurance, and other protections.",
+    detail:"As of this writing, DOL is reviewing public comments; no final rule has been issued.",
+    crosslinks:[]
+  },
+  {
+    id:"far-dei-clause", agency:"FAR Council", ruleType:"Contract Clause Rollout",
+    title:"Anti-DEI Clause for Federal Contractors",
+    topic:"Government Reform",
+    url:"https://www.whitehouse.gov/presidential-actions/2026/03/addressing-dei-discrimination-by-federal-contractors/",
+    metaLine:"Rollout began March 2026 &nbsp;·&nbsp; Being enforced in new contracts",
+    status:"contested", statusLabel:"Issued — Being Challenged in Court",
+    stages:[{name:"Directed by EO",state:"pass"},{name:"Clause Issued",state:"pass"},{name:"Being Enforced",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+    summary:"Implementing EO 14398, already on this site, the FAR Council added a standard clause to federal contracts and subcontracts banning \"racially discriminatory DEI activities,\" defined as disparate treatment based on race or ethnicity in hiring, contracting, or resource allocation.",
+    why:"This is where an executive order becomes an actual line in a legal contract — any company that wants federal business now has to certify compliance, with real financial consequences for getting it wrong.",
+    supporters:"The administration says the clause simply enforces existing civil-rights law against discriminatory practices dressed up as diversity programs.",
+    critics:"19 states and D.C. sued, arguing the clause is unconstitutionally vague about what it prohibits, exceeds the agencies' statutory authority, and skipped the notice-and-comment process required by the Administrative Procedure Act.",
+    detail:"The lawsuit is pending in the U.S. District Court for the District of Maryland.",
+    crosslinks:[{label:"EO 14398 — Addressing DEI Discrimination by Federal Contractors →", eo:"14398"},{label:"See the states' lawsuit in State Pushback →", view:"statepushback", elId:"pushback-dei-contractor-suit"}]
+  },
+  {
+    id:"boem-offshore-wind", agency:"Interior / BOEM", ruleType:"Permitting Action",
+    title:"Offshore Wind Permitting Freeze & TotalEnergies Lease Cancellation",
+    topic:"Energy & Environment",
+    url:"https://www.offshorewind.biz/2026/06/16/trump-administration-withdraws-appeal-leaving-wind-energy-leasing-and-permitting-freeze-vacated/",
+    metaLine:"Freeze ordered Dec 2025 &nbsp;·&nbsp; TotalEnergies deal announced March 23, 2026",
+    status:"contested", statusLabel:"New Legal Challenge Filed",
+    stages:[{name:"Freeze Ordered",state:"pass"},{name:"Court Vacated Freeze",state:"pass"},{name:"Appeal Withdrawn",state:"pass"},{name:"New Leases Canceled",state:"fail"}],
+    summary:"Interior suspended leases for five major offshore wind projects in December 2025, then struck a deal in March 2026 to cancel TotalEnergies' offshore wind leases entirely — refunding the company $928 million in lease fees in exchange for TotalEnergies investing that same amount in oil and gas production instead.",
+    why:"A federal court in Massachusetts had ruled the blanket permitting freeze itself was \"arbitrary and capricious\" and vacated it (the administration dropped its appeal in June), but that ruling didn't stop the government from separately canceling individual leases through direct deals.",
+    supporters:"The administration argues offshore wind is unreliable and costly compared to other energy sources, and that redirecting investment into oil and gas production better serves energy security.",
+    critics:"A coalition of states sued Interior, BOEM, and DOJ, arguing the TotalEnergies cancellation is an unlawful end-run around the court's ruling against the broader freeze, using one-off deals to reach the same result the court just blocked.",
+    detail:"The states' lawsuit was filed June 2, 2026, and is pending in federal court.",
+    crosslinks:[{label:"See the states' lawsuit in State Pushback →", view:"statepushback", elId:"pushback-offshore-wind-suit"}]
+  }
+];
+
+function agencyRuleCardHtml(a, idx){
+  const color = getTopicColor(a.topic);
+  const relatedHtml = (a.crosslinks && a.crosslinks.length) ? `
+      <div class="related-links">
+        <span class="impl-label">Related on this site</span><br>
+        ${a.crosslinks.map(cl => crosslinkHtml(cl)).join('')}
+      </div>` : '';
+  return `
+  <article class="card agency-card" id="agency-${a.id}">
+    <div class="card-meta">
+      <span class="agency-badge">${a.agency} · ${a.ruleType}</span>
+      <span class="topic-tag" style="border-color:${color};color:${color}">${a.topic}</span>
+    </div>
+    <h2>${a.title}</h2>
+    <div class="dates">${a.metaLine}</div>
+    ${stageTrackerHtml(a.stages)}
+    <p class="summary" style="margin-top:14px;">${a.summary}</p>
+    <div class="why"><b>Why it matters:</b> ${a.why}</div>
+    <div class="stance-wrap" id="agencystance-${idx}">
+      <div class="stance">
+        <div class="col supporters"><span class="col-label">Supporters say</span>${a.supporters}</div>
+        <div class="col critics"><span class="col-label">Critics say</span>${a.critics}</div>
+      </div>
+    </div>
+    <div class="impl-wrap" id="agencystatus-${idx}">
+      <div class="impl-box">
+        <div class="impl-row"><span class="impl-label">Status</span><span class="status-pill status-${a.status}">${a.statusLabel}</span></div>
+        <p class="impl-detail">${a.detail}</p>
+        ${relatedHtml}
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-buttons">
+        <button class="toggle-btn" onclick="toggleWrap('agencystance-${idx}', this)">Where people stand <span class="arrow">▾</span></button>
+        <button class="toggle-btn status-btn status-${a.status}" onclick="toggleWrap('agencystatus-${idx}', this)">Status — ${a.statusLabel} <span class="arrow">▾</span></button>
+      </div>
+      <a class="source-link" href="${a.url}" target="_blank" rel="noopener">Read the rule →</a>
+    </div>
+  </article>`;
+}
+
+function renderAgencyRules(){
+  const feed = document.getElementById('agencyRulesFeed');
+  feed.innerHTML = agencyRules.map((a,idx)=> agencyRuleCardHtml(a, idx)).join('');
+}
+
+// ---- State Pushback & Federal Preemption ----
+const statePushback = [
+  {
+    id:"guard-standoff", plaintiff:"Multiple States & Cities",
+    title:"The National Guard Deployment Standoff",
+    topic:"National Security",
+    url:"https://www.cbsnews.com/news/judge-rules-trump-national-guard-dc-deployment-illegal/",
+    metaLine:"Ongoing since August 2025 &nbsp;·&nbsp; Multiple federal & state courts",
+    status:"contested", statusLabel:"Mixed Rulings — Ongoing",
+    summary:"Since mid-2025 the administration has deployed National Guard troops to Washington, D.C. and several U.S. cities, prompting a wave of lawsuits from governors and cities challenging the deployments as unlawful federalization of state militias.",
+    why:"The outcomes have gone both ways: a Tennessee court blocked the Memphis deployment as unlawful (later partly reversed on appeal), a federal court sided with California against federalizing its Guard, and 18 governors have publicly refused to send troops to D.C. at all — this is a live, unsettled fight over how much control a president has over state Guard units.",
+    supporters:"The administration says deploying the Guard to D.C. and select cities addresses crime and public-safety concerns that state and local governments have failed to manage.",
+    critics:"Governors of both parties and civil-liberties groups (ACLU, Democracy Forward) call it using troops as a political tool to \"militarize\" cities without the \"grave emergency\" legally required to federalize the Guard.",
+    whereStands:"Rulings are split across jurisdictions and several cases remain on appeal — there is no single nationwide resolution yet.",
+    detail:"Tennessee's Court of Appeals reversed a lower-court injunction, allowing the Guard to keep operating in Memphis, while California's federal ruling against federalizing its Guard still stands. Retired military leaders have publicly backed the 18 governors who refused D.C. deployment requests.",
+    crosslinks:[]
+  },
+  {
+    id:"sanctuary-funding", plaintiff:"San Francisco & Coalition",
+    title:"San Francisco v. Trump — Sanctuary City Funding Fight",
+    topic:"Immigration Enforcement",
+    url:"https://news.bloomberglaw.com/litigation/trump-squares-off-with-san-francisco-in-sanctuary-city-rematch",
+    metaLine:"9th Circuit Court of Appeals &nbsp;·&nbsp; Injunction in place",
+    status:"pending", statusLabel:"Injunction in Place — On Appeal",
+    summary:"San Francisco is leading a coalition of cities challenging the administration's attempt to cut federal funding to \"sanctuary jurisdictions\" that limit cooperation with federal immigration enforcement — a near-replay of a case San Francisco already won against the first Trump administration in 2017.",
+    why:"A U.S. district judge already blocked the funding cutoff with a preliminary injunction; the administration is now asking the 9th Circuit to overturn it, testing whether the same reasoning that worked in 2017 still holds.",
+    supporters:"The administration argues jurisdictions that refuse to cooperate with federal immigration enforcement shouldn't receive federal grants tied to law-enforcement cooperation.",
+    critics:"San Francisco and its coalition argue the administration is unconstitutionally coercing local governments by attaching immigration-enforcement conditions Congress never wrote into the underlying grant programs.",
+    whereStands:"Preliminary injunction in place while the 9th Circuit considers the administration's appeal.",
+    detail:"",
+    crosslinks:[]
+  },
+  {
+    id:"transport-disaster-funding", plaintiff:"20 States",
+    title:"20 States v. Administration — Transportation & Disaster-Relief Funding",
+    topic:"Government Funding",
+    url:"https://www.pbs.org/newshour/politics/20-states-sue-trump-administration-over-conditions-placed-on-federal-transportation-and-disaster-relief-funds",
+    metaLine:"Two federal lawsuits filed &nbsp;·&nbsp; Pending",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"20 Democratic state attorneys general filed two federal lawsuits claiming the administration is threatening to withhold billions in transportation and disaster-relief funds unless states agree to specific immigration-enforcement actions.",
+    why:"This is a direct test of how far the executive branch can go in attaching new conditions to money Congress already appropriated for unrelated purposes like roads, bridges, and disaster recovery.",
+    supporters:"The administration says states benefiting from federal funds should cooperate with federal immigration enforcement as a condition of that support.",
+    critics:"The states argue Congress, not the executive branch, controls the terms attached to appropriated funds, and that tying disaster relief to immigration policy punishes disaster survivors for state-level political disagreements.",
+    whereStands:"Both lawsuits are pending in federal court.",
+    detail:"",
+    crosslinks:[]
+  },
+  {
+    id:"safety-net-freeze", plaintiff:"California, Colorado, Minnesota, Illinois & New York",
+    title:"5 States v. Administration — Frozen Social Safety-Net Funds",
+    topic:"Government Funding",
+    url:"https://www.pbs.org/newshour/nation/5-states-sue-trump-administration-for-withholding-billions-in-social-safety-net-funds",
+    metaLine:"Filed 2026 &nbsp;·&nbsp; Pending in federal court",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"Five Democratic-led states sued after the administration said it would freeze funding for several public-benefit programs, calling the freeze an unconstitutional abuse of executive power over money Congress already allocated.",
+    why:"Like the transportation-funding case above, this is part of a broader pattern of the executive branch withholding appropriated funds as leverage — a practice called \"impoundment,\" which the Constitution gives Congress, not the President, the power to control.",
+    supporters:"The administration frames the freezes as program reviews or compliance checks rather than permanent cuts.",
+    critics:"The states argue there's no legal basis to withhold funds Congress already directed to be spent, and that a recent D.C. Circuit ruling on impoundment could make it harder for lower courts to block these freezes going forward.",
+    whereStands:"Pending in federal court; impoundment-related rulings elsewhere may affect the outcome.",
+    detail:"",
+    crosslinks:[]
+  },
+  {
+    id:"medicaid-frail-suit", plaintiff:"25 States",
+    title:"25 States v. Administration — Medicaid Work-Requirement Guidance",
+    topic:"Public Health",
+    url:"https://stateline.org/2026/06/29/25-democratic-led-states-sue-trump-administration-over-medicaid-work-requirements/",
+    metaLine:"Filed June 29, 2026 &nbsp;·&nbsp; Federal court",
+    status:"pending", statusLabel:"Just Filed — Awaiting Ruling",
+    summary:"25 Democratic-led states sued over new federal guidance that narrows who qualifies as \"medically frail\" — the exemption that excuses vulnerable Medicaid recipients from the work requirements created by H.R. 1, the One Big Beautiful Bill Act.",
+    why:"This shows how much power lies in agency guidance, not just the underlying law — H.R. 1, already on the Bills tab, created the work-requirement mandate, but this guidance decides who actually has to comply, and CBO's projected 10+ million coverage losses hinge partly on how narrowly that exemption is drawn.",
+    supporters:"The administration says a clearer, narrower definition of \"medically frail\" closes a loophole that let too many recipients avoid work requirements Congress intended to apply broadly.",
+    critics:"The states argue the guidance improperly narrows a protection Congress built into the law for genuinely vulnerable people, and will strip coverage from people who can't reasonably meet work requirements.",
+    whereStands:"Filed June 29, 2026 — too early for a ruling.",
+    detail:"",
+    crosslinks:[{label:"H.R. 1 — One Big Beautiful Bill Act (Bills tab) →", bill:"hr1"}]
+  },
+  {
+    id:"dei-contractor-suit", plaintiff:"19 States & D.C.",
+    title:"19 States & D.C. v. Administration — Federal Contractor DEI Clause",
+    topic:"Government Reform",
+    url:"https://www.highereddive.com/news/20-attorneys-general-sue-trump-admin-over-federal-contractor-dei-order/822790/",
+    metaLine:"Filed June 10, 2026 &nbsp;·&nbsp; U.S. District Court, District of Maryland",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"19 states and D.C. sued over the FAR Council's rollout of the anti-DEI contractor clause implementing EO 14398, arguing the clause is unconstitutionally vague, exceeds statutory authority, and skipped required notice-and-comment rulemaking.",
+    why:"This is the direct legal challenge to the Agency Rules item on the same clause — it's the other half of the same story: the rule gets written, then gets sued.",
+    supporters:"The administration says the clause simply enforces existing civil-rights law against discriminatory practices dressed up as diversity programs.",
+    critics:"The states argue the clause's vague definitions could be read to prohibit lawful diversity outreach along with genuine discrimination, and that agencies skipped the public-comment process required before adding contract-wide requirements like this.",
+    whereStands:"Filed June 10, 2026 in the U.S. District Court for the District of Maryland; pending.",
+    detail:"",
+    crosslinks:[{label:"EO 14398 — Addressing DEI Discrimination by Federal Contractors →", eo:"14398"},{label:"See the FAR Council's rule in Agency Rules →", view:"agencyrules", elId:"agency-far-dei-clause"}]
+  },
+  {
+    id:"offshore-wind-suit", plaintiff:"Coalition of States",
+    title:"States v. Interior/BOEM — TotalEnergies Offshore Wind Lease Cancellation",
+    topic:"Energy & Environment",
+    url:"https://www.mass.gov/news/ag-campbell-sues-us-department-of-the-interior-for-illegally-cancelling-totalenergies-offshore-wind-lease",
+    metaLine:"Filed June 2, 2026 &nbsp;·&nbsp; Federal court",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"A coalition of states, led in part by Massachusetts AG Campbell, sued Interior, BOEM, and DOJ on June 2, 2026, arguing the TotalEnergies lease-cancellation deal was an unlawful attempt to achieve through a side deal what a court had just blocked through the broader permitting freeze.",
+    why:"This tests whether an agency can effectively route around an adverse court ruling by canceling the same projects individually rather than through the blanket policy the court struck down.",
+    supporters:"The administration and TotalEnergies frame the cancellation as a mutually agreed business deal, not a continuation of the freeze the court vacated.",
+    critics:"The suing states argue the deal produces the exact same outcome — killing the lease — using a different legal mechanism, and should be treated as unlawful for the same reasons the freeze was.",
+    whereStands:"Filed June 2, 2026; pending in federal court.",
+    detail:"",
+    crosslinks:[{label:"See the permitting freeze in Agency Rules →", view:"agencyrules", elId:"agency-boem-offshore-wind"}]
+  }
+];
+
+function pushbackCardHtml(p, idx){
+  const color = getTopicColor(p.topic);
+  const relatedHtml = (p.crosslinks && p.crosslinks.length) ? `
+      <div class="related-links">
+        <span class="impl-label">Related on this site</span><br>
+        ${p.crosslinks.map(cl => crosslinkHtml(cl)).join('')}
+      </div>` : '';
+  return `
+  <article class="card pushback-card" id="pushback-${p.id}">
+    <div class="card-meta">
+      <span class="pushback-badge">${p.plaintiff}</span>
+      <span class="topic-tag" style="border-color:${color};color:${color}">${p.topic}</span>
+    </div>
+    <h2>${p.title}</h2>
+    <div class="dates">${p.metaLine}</div>
+    <p class="summary">${p.summary}</p>
+    <div class="why"><b>Why it matters:</b> ${p.why}</div>
+    <div class="stance-wrap" id="pushbackstance-${idx}">
+      <div class="stance">
+        <div class="col supporters"><span class="col-label">Supporters say</span>${p.supporters}</div>
+        <div class="col critics"><span class="col-label">Critics say</span>${p.critics}</div>
+      </div>
+    </div>
+    <div class="impl-wrap" id="pushbackstatus-${idx}">
+      <div class="impl-box">
+        <div class="impl-row"><span class="impl-label">Where it stands</span><span class="status-pill status-${p.status}">${p.statusLabel}</span></div>
+        <p class="impl-detail">${p.whereStands}${p.detail ? ' ' + p.detail : ''}</p>
+        ${relatedHtml}
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="footer-buttons">
+        <button class="toggle-btn" onclick="toggleWrap('pushbackstance-${idx}', this)">Where people stand <span class="arrow">▾</span></button>
+        <button class="toggle-btn status-btn status-${p.status}" onclick="toggleWrap('pushbackstatus-${idx}', this)">Where it stands — ${p.statusLabel} <span class="arrow">▾</span></button>
+      </div>
+      <a class="source-link" href="${p.url}" target="_blank" rel="noopener">Read more →</a>
+    </div>
+  </article>`;
+}
+
+function renderStatePushback(){
+  const feed = document.getElementById('statePushbackFeed');
+  feed.innerHTML = statePushback.map((p,idx)=> pushbackCardHtml(p, idx)).join('');
+}
+
+// ---- About ----
+function renderAboutTabsGrid(){
+  const items = [
+    {view:'feed', name:'Latest Orders', desc:'The 10 most recent executive orders, with full plain-language breakdowns and implementation tracking.', count: orders.length + ' orders'},
+    {view:'timeline', name:'Timeline', desc:"Every executive order signed since January 2026, in one interactive scrubber.", count: timelineOrders.length + ' orders'},
+    {view:'topics', name:'Topics', desc:"All executive-order categories, sorted by how active they've been.", count: Object.keys(TOPIC_BLURBS).length + ' categories'},
+    {view:'bills', name:'Bills', desc:'Where major bills from the 119th Congress actually stand.', count: bills.length + ' bills'},
+    {view:'courts', name:'Courts', desc:"Supreme Court rulings from the current term, including vote counts and what they didn't decide.", count: cases.length + ' rulings'},
+    {view:'agencyrules', name:'Agency Rules', desc:'The regulatory follow-through — or block — behind executive orders.', count: agencyRules.length + ' rules'},
+    {view:'statepushback', name:'State Pushback', desc:'Live legal fights between states and the federal government.', count: statePushback.length + ' legal fights'}
+  ];
+  const grid = document.getElementById('aboutTabsGrid');
+  grid.innerHTML = items.map(it => `
+    <div class="topic-card" style="border-left-color:var(--navy)" onclick="switchView('${it.view}');window.scrollTo({top:0,behavior:'smooth'});">
+      <div class="tc-head">
+        <span class="tc-name">${it.name}</span>
+        <span class="tc-count">${it.count}</span>
+      </div>
+      <p class="tc-blurb">${it.desc}</p>
+    </div>`).join('');
+}
+
+function switchView(view){
+  const feedView = document.getElementById('feedView');
+  const timelineView = document.getElementById('timelineView');
+  const topicsView = document.getElementById('topicsView');
+  const billsView = document.getElementById('billsView');
+  const courtsView = document.getElementById('courtsView');
+  const agencyRulesView = document.getElementById('agencyRulesView');
+  const statePushbackView = document.getElementById('statePushbackView');
+  const aboutView = document.getElementById('aboutView');
+  const navFeed = document.getElementById('navFeed');
+  const navTimeline = document.getElementById('navTimeline');
+  const navTopics = document.getElementById('navTopics');
+  const navBills = document.getElementById('navBills');
+  const navCourts = document.getElementById('navCourts');
+  const navAgencyRules = document.getElementById('navAgencyRules');
+  const navStatePushback = document.getElementById('navStatePushback');
+  const navAbout = document.getElementById('navAbout');
+  feedView.style.display = 'none';
+  timelineView.style.display = 'none';
+  topicsView.style.display = 'none';
+  billsView.style.display = 'none';
+  courtsView.style.display = 'none';
+  agencyRulesView.style.display = 'none';
+  statePushbackView.style.display = 'none';
+  aboutView.style.display = 'none';
+  navFeed.classList.remove('active');
+  navTimeline.classList.remove('active');
+  navTopics.classList.remove('active');
+  navBills.classList.remove('active');
+  navCourts.classList.remove('active');
+  navAgencyRules.classList.remove('active');
+  navStatePushback.classList.remove('active');
+  navAbout.classList.remove('active');
+
+  if(view === 'timeline'){
+    timelineView.style.display = 'block';
+    navTimeline.classList.add('active');
+    document.getElementById('resultCount').textContent = timelineOrders.length + ' orders since Jan 2026';
+  } else if(view === 'topics'){
+    topicsView.style.display = 'block';
+    navTopics.classList.add('active');
+    document.getElementById('resultCount').textContent = Object.keys(TOPIC_BLURBS).length + ' categories';
+  } else if(view === 'bills'){
+    billsView.style.display = 'block';
+    navBills.classList.add('active');
+    document.getElementById('resultCount').textContent = bills.length + ' bills tracked';
+  } else if(view === 'courts'){
+    courtsView.style.display = 'block';
+    navCourts.classList.add('active');
+    document.getElementById('resultCount').textContent = cases.length + ' rulings';
+  } else if(view === 'agencyrules'){
+    agencyRulesView.style.display = 'block';
+    navAgencyRules.classList.add('active');
+    document.getElementById('resultCount').textContent = agencyRules.length + ' rules tracked';
+  } else if(view === 'statepushback'){
+    statePushbackView.style.display = 'block';
+    navStatePushback.classList.add('active');
+    document.getElementById('resultCount').textContent = statePushback.length + ' legal fights';
+  } else if(view === 'about'){
+    aboutView.style.display = 'block';
+    navAbout.classList.add('active');
+    document.getElementById('resultCount').textContent = 'About';
+  } else {
+    feedView.style.display = 'block';
+    navFeed.classList.add('active');
+    renderFeed();
+  }
+}
+
+const TOPIC_BLURBS = {
+  "Trade & Commerce": "The busiest category — tariff actions, the de minimis suspension, \"Made in America\" enforcement, and the customs-enforcement overhaul.",
+  "Foreign Policy": "Sanctions, tariffs, and emergency declarations aimed at Cuba, Iran, Russia's oil trade, and Venezuela, plus recognition of a new \"Board of Peace\" body — almost entirely built on existing emergency-powers authority rather than new legislation.",
+  "National Security": "Defense-contracting priorities, an arms-transfer strategy for allies, and reassigning Defense Production Act authority.",
+  "Housing": "A March cluster aimed at mortgage-credit access, home-construction red tape, and curbing institutional investors buying up single-family homes.",
+  "Emergency Management": "Mostly administrative — extending the FEMA Review Council twice and addressing Los Angeles wildfire-rebuilding delays.",
+  "Public Health": "Addiction-recovery coordination, faster mental-illness treatment pathways, and the contested childhood vaccine schedule review.",
+  "Sports & Culture": "Symbolic-but-real interventions in college sports (NIL and transfer rules), the Army-Navy game's broadcast slot, and motor racing.",
+  "Government Reform": "Fraud task forces, contractor DEI scrutiny, and federal-contracting efficiency reforms.",
+  "Banking & Finance": "A retirement-savings portal, plus the linked fintech-deregulation and financial-integrity pair signed the same week in May.",
+  "Agriculture & Environment": "Regenerative-farming funding and pesticide-alternative registration, plus a defense-production designation for glyphosate and phosphorus supply.",
+  "Cybersecurity": "Combating cybercrime and fraud networks, and the post-quantum cryptography migration deadline for federal systems.",
+  "Labor Relations": "A single emergency board convened to help resolve a dispute between the Long Island Rail Road and its unions.",
+  "Immigration": "DHS access to DOJ criminal records for immigration vetting, shared with Visa Waiver Program allies.",
+  "Energy & Environment": "Prioritizing coal power generation as a national-security and grid-stability matter.",
+  "Elections": "Citizenship-verification requirements for federal elections.",
+  "Artificial Intelligence": "Cyber hardening against AI threats plus a voluntary frontier-model security review.",
+  "Federal Workforce": "The contested Schedule Policy/Career reclassification of career civil-service jobs.",
+  "Public Lands": "Rescinding 1970s off-road-vehicle rules on federal lands.",
+  "Science & Technology": "Launching a national quantum-computing initiative and updating U.S. quantum strategy."
+};
+
+function renderTopicsGrid(){
+  const counts = {};
+  timelineOrders.forEach(o=>{ counts[o.topic] = (counts[o.topic]||0) + 1; });
+  const sortedTopics = Object.keys(counts).sort((a,b)=> counts[b]-counts[a] || a.localeCompare(b));
+  const grid = document.getElementById('topicsGrid');
+  grid.innerHTML = sortedTopics.map(topic=>{
+    const color = getTopicColor(topic);
+    const n = counts[topic];
+    return `
+    <div class="topic-card" style="border-left-color:${color}" onclick="goToTopicTimeline('${topic}')">
+      <div class="tc-head">
+        <span class="tc-name">${topic}</span>
+        <span class="tc-count">${n} order${n===1?'':'s'}</span>
+      </div>
+      <p class="tc-blurb">${TOPIC_BLURBS[topic] || ''}</p>
+    </div>`;
+  }).join('');
+}
+
+function goToTopicTimeline(topic){
+  activeTimelineTopic = topic;
+  switchView('timeline');
+  renderTimelinePills();
+  renderScrubber();
+  renderTimelineList();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goToOrder(eo){
+  closeOrderModal();
+  switchView('feed');
+  activeTopic = 'All';
+  searchTerm = '';
+  document.getElementById('searchInput').value = '';
+  renderPills();
+  renderFeed();
+  setTimeout(()=>{
+    const el = document.getElementById('order-'+eo);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 50);
+}
+
+renderPills();
+renderFeed();
+renderTimeline();
+renderTopicsGrid();
+renderBills();
+renderCases();
+renderAgencyRules();
+renderStatePushback();
+renderAboutTabsGrid();
+</script>
+
+</body>
+</html>
