@@ -413,12 +413,13 @@
 </head>
 <body>
 
-<div class="sample-banner">Local UI preview — <b>not a live site</b> · executive order data pulled from the Federal Register on Jul 3, 2026</div>
+<div class="sample-banner">Local UI preview — <b>not a live site</b> · data pulled from the Federal Register, Congress.gov, and court/state filings on Aug 7, 2026</div>
 
 <header class="masthead">
   <div class="kicker">The Neutral Brief</div>
   <h1>Un<span>spun</span></h1>
   <p class="tagline">Cutting through the spin, one law at a time.</p>
+  <p class="data-as-of" style="font-size:12px;color:var(--ink-dim);margin-top:2px;">Data as of August 7, 2026</p>
 </header>
 
 <nav class="topnav">
@@ -447,13 +448,13 @@
       <div class="topic-pills" id="topicPills"></div>
     </div>
 
-    <p class="section-label">10 Most Recent Executive Orders</p>
+    <p class="section-label">13 Most Recent Executive Orders</p>
     <div class="feed" id="feed"></div>
     <div class="empty-state" id="emptyState" style="display:none;">No orders match your filters.</div>
   </div>
 
   <div id="timelineView" style="display:none;">
-    <p class="section-label">January 1 – July 3, 2026</p>
+    <p class="section-label">January 1 – August 6, 2026</p>
     <div class="timeline-legend">
       <span><span class="dot full"></span>Full breakdown available in Latest Orders</span>
       <span><span class="dot plain"></span>Listed with a short summary only</span>
@@ -486,7 +487,7 @@
 
   <div id="agencyRulesView" style="display:none;">
     <p class="section-label">Federal Agency Rules & Rulemaking</p>
-    <p style="font-size:13.5px;color:var(--ink-dim);margin:-8px 0 22px;">7 consequential rules from EPA, OPM, DOL, and the FAR Council — the regulatory follow-through that turns an executive order's intent into an actual binding rule, or gets stopped in court before it does.</p>
+    <p style="font-size:13.5px;color:var(--ink-dim);margin:-8px 0 22px;">51 consequential rules from EPA, Interior/FWS/NOAA, DHS, HHS/FDA/CMS, DOL, OPM, financial regulators, and the FAR Council — the regulatory follow-through that turns an executive order's intent into an actual binding rule, or gets stopped in court before it does.</p>
     <div class="feed" id="agencyRulesFeed"></div>
   </div>
 
@@ -550,6 +551,50 @@
 <script>
 const orders = [
   {
+    eo: "14417", title: "Establishing the President's Military Spouse Commission",
+    topic: "National Security",
+    signed: "August 3, 2026", published: "August 6, 2026",
+    url: "https://www.federalregister.gov/documents/2026/08/06/2026-16125/establishing-the-presidents-military-spouse-commission",
+    summary: "Creates a new White House advisory body, chaired by the spouse of the Secretary of War, made up mostly of spouses of senior military leaders, to advise the President on policies affecting military spouses — housing, employment, healthcare, education, and deployment-related support. The commission is set to sunset after two years unless extended.",
+    why: "Military spouses face recurring career and housing disruption from frequent relocations and deployments; this creates a formal advisory channel for those concerns but doesn't itself change any benefit, law, or funding level.",
+    supporters: "Military-family advocacy groups generally welcome dedicated attention to spouse employment and quality-of-life issues, building on earlier occupational-licensure-portability efforts from the President's first term.",
+    critics: "Some government-reform advocates note the commission is unpaid, advisory-only, and staffed largely by spouses of political appointees rather than independent experts, and question whether it will produce concrete policy change versus symbolic recognition.",
+    implGoal: "Stand up the commission and begin advising the President on military-spouse quality-of-life policy.",
+    implTarget: "Commission terminates 2 years from signing (August 3, 2028) unless extended.",
+    implStatus: "too-early", implStatusLabel: "Just Established",
+    implDetail: "The order was signed August 3, 2026 and published August 6, 2026. No commission activity, meetings, or recommendations have occurred yet."
+  },
+  {
+    eo: "14416", title: "Restoring Trust in the Smithsonian Institution",
+    topic: "Government Reform",
+    signed: "July 24, 2026", published: "July 29, 2026",
+    url: "https://www.federalregister.gov/documents/2026/07/29/2026-15357/restoring-trust-in-the-smithsonian-institution",
+    summary: "Directs the Interior Department, OMB, and GSA to use available authority — including funding and contract conditions — to press the Smithsonian Institution and its National Museum of American History to change exhibits the administration says reflect ideological bias, following a Domestic Policy Council report. It also orders the National Park Service to install temporary signage on public walkways near the Museum disputing specific exhibit content and highlighting the 56 signers of the Declaration of Independence.",
+    why: "This escalates a fight over how federally funded museums present American history that began with a March 2025 order; using NPS signage on federal land to publicly dispute a museum's own exhibits just steps away is an unusual and direct tactic.",
+    supporters: "The administration and allies say the Smithsonian's American history exhibits downplay national achievements in favor of a critical, \"social justice\"-oriented narrative, and that federal funding conditions are a legitimate way to correct that.",
+    critics: "Historians, museum professionals, and free-expression advocates warn that directing a federal agency to post competing signage next to a museum's own exhibits amounts to government-imposed editorial pressure on curatorial independence, and that the Smithsonian's leadership — not the White House — should determine exhibit content.",
+    implGoal: "Use funding, contracting, and NPS signage to press the Smithsonian to revise exhibits identified in the Domestic Policy Council report.",
+    implTarget: "No fixed deadline — implementation is ongoing and open-ended.",
+    implStatus: "contested", implStatusLabel: "Being Implemented — Disputed",
+    implDetail: "As of this writing, NPS signage installation and Smithsonian's response have not been independently confirmed; the order relies on funding and contract leverage rather than direct legal authority over the Smithsonian's independent Board of Regents.",
+    crosslinks: [{label:"250th Anniversary of the Declaration of Independence proclamation (July 8, 2026) — thematically related."}]
+  },
+  {
+    eo: "14415", title: "Securing America's Defense Supply Chains and Ensuring Domestic Acquisition of Critical Materials",
+    topic: "National Security",
+    signed: "July 20, 2026", published: "July 23, 2026",
+    url: "https://www.federalregister.gov/documents/2026/07/23/2026-15003/securing-americas-defense-supply-chains-and-ensuring-domestic-acquisition-of-critical-materials",
+    summary: "Phases out, starting January 1, 2027, the Pentagon's ability to waive existing \"Buy American\"-style restrictions on defense materials sourced from adversary nations, and requires defense contractors to map their full supply chains — down to the origin of raw materials — and vet suppliers for financial, foreign-ownership, and manufacturing risk. Contractors who can't qualify a compliant domestic or allied source risk losing their contracts.",
+    why: "This adds real enforcement teeth — waiver restrictions and contract termination risk — to a longstanding but loosely enforced statutory requirement (10 U.S.C. 4872) that defense materials avoid sourcing from geopolitical adversaries, amid growing concern over U.S. reliance on China for rare earths and other critical minerals.",
+    supporters: "Defense hawks and the administration argue that under-enforced sourcing rules have left the defense industrial base dangerously dependent on materials controlled by rivals, and that mapping and restricting waivers closes a real vulnerability.",
+    critics: "Defense contractors and industry groups are likely to warn that full raw-material supply-chain mapping is enormously burdensome — especially for small and non-traditional defense suppliers — and that compliant domestic or allied alternatives simply don't exist yet for many critical materials, risking supply disruptions or higher costs.",
+    implGoal: "End Pentagon waivers for non-compliant material sourcing by January 1, 2027, and stand up new supply-chain mapping and vetting regulations.",
+    implTarget: "Waiver restrictions begin January 1, 2027; supply-chain mapping guidance due within 180 days (mid-January 2027), with implementing regulations to follow 90 days after that.",
+    implStatus: "too-early", implStatusLabel: "Just Signed",
+    implDetail: "The order was signed July 20, 2026. Its substantive deadlines — the waiver cutoff and supply-chain mapping regulations — all fall in 2027, so no implementation or compliance activity has begun yet.",
+    crosslinks: [{label:"See related Presidential Determination on Recoverable Critical Minerals (Aug 4, 2026)."}]
+  },
+  {
     eo: "14414", title: "Advancing Regenerative Agriculture and Strengthening American Farm Resilience",
     topic: "Agriculture & Environment",
     signed: "June 25, 2026", published: "June 30, 2026",
@@ -575,7 +620,7 @@ const orders = [
     implGoal: "Update the National Quantum Strategy and stand up a national quantum computer (QC-ADDS) at a DOE facility.",
     implTarget: "Earliest deadline: DoW picks 3 priority sensor projects within 60 days (~Aug 21, 2026). Strategy update due within 180 days (~Dec 19, 2026).",
     implStatus: "too-early", implStatusLabel: "Too Early to Assess",
-    implDetail: "Every deadline in this order is still months out — none have arrived yet as of July 3, 2026. No agency deliverables are due or overdue at this point."
+    implDetail: "Every deadline in this order is still months out — none have arrived yet as of August 7, 2026. No agency deliverables are due or overdue at this point."
   },
   {
     eo: "14412", title: "Securing the Nation Against Advanced Cryptographic Attacks",
@@ -737,7 +782,10 @@ const timelineOrders = [
   {eo:"14411", date:"2026-06-10", title:"Strengthening Customs Enforcement", topic:"Trade & Commerce", url:"https://www.federalregister.gov/documents/2026/06/10/2026-11595/strengthening-customs-enforcement", blurb:"Tightens bonding, disclosure, and vetting requirements for importers of record.", detailed:true},
   {eo:"14412", date:"2026-06-25", title:"Securing the Nation Against Advanced Cryptographic Attacks", topic:"Cybersecurity", url:"https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks", blurb:"Sets 2030/2031 deadlines for federal systems to migrate to quantum-resistant encryption.", detailed:true},
   {eo:"14413", date:"2026-06-25", title:"Ushering in the Next Frontier of Quantum Innovation", topic:"Science & Technology", url:"https://www.federalregister.gov/documents/2026/06/25/2026-12910/ushering-in-the-next-frontier-of-quantum-innovation", blurb:"Launches a national quantum-computing effort and updates U.S. quantum strategy.", detailed:true},
-  {eo:"14414", date:"2026-06-30", title:"Advancing Regenerative Agriculture and Strengthening American Farm Resilience", topic:"Agriculture & Environment", url:"https://www.federalregister.gov/documents/2026/06/30/2026-13254/advancing-regenerative-agriculture-and-strengthening-american-farm-resilience", blurb:"Directs EPA/USDA to speed alternative-pesticide approvals and expand regenerative-farming funding.", detailed:true}
+  {eo:"14414", date:"2026-06-30", title:"Advancing Regenerative Agriculture and Strengthening American Farm Resilience", topic:"Agriculture & Environment", url:"https://www.federalregister.gov/documents/2026/06/30/2026-13254/advancing-regenerative-agriculture-and-strengthening-american-farm-resilience", blurb:"Directs EPA/USDA to speed alternative-pesticide approvals and expand regenerative-farming funding.", detailed:true},
+  {eo:"14415", date:"2026-07-23", title:"Securing America's Defense Supply Chains and Ensuring Domestic Acquisition of Critical Materials", topic:"National Security", url:"https://www.federalregister.gov/documents/2026/07/23/2026-15003/securing-americas-defense-supply-chains-and-ensuring-domestic-acquisition-of-critical-materials", blurb:"Phases out Pentagon waivers for adversary-sourced defense materials starting 2027 and mandates full supply-chain mapping.", detailed:true},
+  {eo:"14416", date:"2026-07-29", title:"Restoring Trust in the Smithsonian Institution", topic:"Government Reform", url:"https://www.federalregister.gov/documents/2026/07/29/2026-15357/restoring-trust-in-the-smithsonian-institution", blurb:"Directs agencies to pressure the Smithsonian on exhibit content and post disputing signage near the American History Museum.", detailed:true},
+  {eo:"14417", date:"2026-08-06", title:"Establishing the President's Military Spouse Commission", topic:"National Security", url:"https://www.federalregister.gov/documents/2026/08/06/2026-16125/establishing-the-presidents-military-spouse-commission", blurb:"Creates a White House advisory commission on military-spouse quality-of-life issues.", detailed:true}
 ];
 
 const topics = ["All", ...new Set(orders.map(o => o.topic))];
@@ -851,7 +899,9 @@ const TOPIC_COLORS = {
   "Immigration Enforcement": "#b3542a",
   "Transportation": "#2f6a8f",
   "Gun Rights": "#7a3d3d",
-  "Campaign Finance": "#4a5a7a"
+  "Campaign Finance": "#4a5a7a",
+  "Wildlife & Conservation": "#2f6b47",
+  "Civil Rights": "#8a3a6b"
 };
 function getTopicColor(topic){ return TOPIC_COLORS[topic] || "#101a2b"; }
 
@@ -1126,14 +1176,14 @@ const bills = [
     url:"https://www.congress.gov/bill/119th-congress/house-bill/6644",
     houseVote:"358–32", senateVote:"85–5",
     signed:null,
-    status:"awaiting-signature", statusLabel:"Awaiting President's Signature",
-    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pass"},{name:"President",state:"pending"}],
+    status:"enacted", statusLabel:"Became Law Without Signature",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pass"},{name:"President",state:"pass"}],
     summary:"The largest federal housing-affordability package in decades: bans large corporate investors (350+ homes) from buying more single-family homes, streamlines environmental review for infill housing, funds \"pattern book\" pre-approved designs, and eases manufactured-housing rules.",
-    why:"It passed with veto-proof, bipartisan margins in both chambers — the real suspense isn't whether Congress supports it, but whether the President will sign it, veto it, or let it become law automatically.",
+    why:"It passed with veto-proof, bipartisan margins in both chambers, then became law through a rare constitutional mechanism — the President never signed it, but never vetoed it either.",
     supporters:"Backers from both parties, including Sen. Elizabeth Warren (D) and Sen. Tim Scott (R), point to an estimated nationwide shortage of 4+ million housing units and call this the first major federal housing action in 30 years.",
     critics:"Some free-market economists warn the corporate-investor ban could backfire by discouraging investors who renovate and return homes to the market, since institutional investors hold only about 3% of the single-family rental market nationally.",
-    statusTarget:"Constitutional 10-day clock (Article I, Section 7) for presidential action runs out July 7, 2026.",
-    statusDetail:"President Trump canceled a planned June 24 signing ceremony, saying he wants the SAVE Act's voter-ID provisions passed first. Speaker Johnson has said Trump won't veto it. If the President neither signs nor vetoes a bill within 10 days (Sundays excepted) while Congress is in session, it becomes law automatically without his signature — that window closes July 7, 2026, days from now."
+    statusTarget:"Became law July 11, 2026, as Public Law 119-101.",
+    statusDetail:"President Trump withheld his signature — reportedly over an unrelated dispute with Congress about the SAVE Act's voter-ID provisions — but also never vetoed the bill. Under Article I, Section 7, a bill the President neither signs nor vetoes within 10 days (Sundays excepted) while Congress is in session becomes law automatically; that happened at midnight on July 11, 2026, making it Public Law 119-101 without a presidential signature."
   },
   {
     id:"hr8870", number:"H.R. 8870", title:"BUILD America 250 Act",
@@ -1148,7 +1198,37 @@ const bills = [
     supporters:"Most committee members from both parties back moving it forward given the funding cliff; industry groups want certainty before authorization lapses.",
     critics:"Some transit and rail advocates argue the House draft underfunds transit and rail relative to highway spending.",
     statusTarget:"Current surface-transportation authorization expires September 30, 2026.",
-    statusDetail:"Advanced out of the House Transportation & Infrastructure Committee on a bipartisan 62–2 vote; has not yet had a full House floor vote. The Senate has not released its own version. Both chambers need to pass and reconcile a bill before the September 30 deadline."
+    statusDetail:"Advanced out of the House Transportation & Infrastructure Committee on a bipartisan 62–2 vote; as of early August 2026 it still hasn't had a full House floor vote, and the crowded FY2027 funding fight has clouded its timeline — advocacy groups have raised concerns a vote could slip to a post-election lame-duck session. The Senate has not released its own version. Both chambers need to pass and reconcile a bill before the September 30 deadline."
+  },
+  {
+    id:"hr9770", number:"H.R. 9770", title:"Continuing Appropriations Act, 2027",
+    topic:"Government Funding",
+    url:"https://www.congress.gov/bill/119th-congress/house-bill/9770",
+    houseVote:"220–205 (Jul 21, 2026)", senateVote:"Not yet acted",
+    signed:null,
+    status:"pending", statusLabel:"Passed House — Awaiting Senate",
+    stages:[{name:"Introduced",state:"pass"},{name:"House",state:"pass"},{name:"Senate",state:"pending"},{name:"President",state:"pending"}],
+    summary:"A stopgap funding bill (continuing resolution) that would extend current government funding levels through December 4, 2026, buying more time for Congress to finish the twelve full-year FY2027 appropriations bills.",
+    why:"With only 2 of 12 FY2027 spending bills through the full House and none through the Senate, this is the vehicle standing between the government and a shutdown — and its Dec. 4 deadline lands right after the midterm elections, a timing choice critics say is deliberate.",
+    supporters:"House Republican leadership frames it as responsible, routine bridge funding that avoids a shutdown while full-year bills are finished.",
+    critics:"Democrats and some fiscal-watchdog groups argue the party-line 220–205 vote and the post-election deadline are designed to maximize political leverage rather than genuinely speed up the appropriations process.",
+    statusTarget:"Current funding is set to lapse without further action; the CR would extend it to December 4, 2026.",
+    statusDetail:"Passed the House on a largely party-line vote July 21, 2026. The Senate has not yet acted, and only 2 of 12 full-year FY2027 appropriations bills have passed the House, with none through the Senate — a real shutdown risk remains heading toward the deadline."
+  },
+  {
+    id:"graham-act", number:"S. ___ (Sanctioning Russia and Iran Act of 2026)", title:"Sanctioning Russia and Iran Act of 2026",
+    topic:"Foreign Policy",
+    url:"https://www.congress.gov/",
+    houseVote:"Not yet voted", senateVote:"86–11/12 (early Aug 2026)",
+    signed:null,
+    status:"pending", statusLabel:"Passed Senate — Awaiting House",
+    stages:[{name:"Introduced",state:"pass"},{name:"Senate",state:"pass"},{name:"House",state:"pending"},{name:"President",state:"pending"}],
+    summary:"Imposes sweeping new sanctions on Russian officials, oligarchs, and financial institutions and targets Russia's \"shadow fleet\" of oil tankers, while authorizing secondary tariffs of up to 100% on countries that are major buyers of Russian oil and gas — a group that includes India and China.",
+    why:"This is a rare, overwhelmingly bipartisan foreign-policy bill (passed roughly 86–11 in the Senate) that would hand the President a powerful new tariff tool aimed at pressuring Russia's remaining oil customers, with real second-order effects on U.S. trade relationships with India and China.",
+    supporters:"A near-unanimous bipartisan Senate coalition backs it as overdue pressure on Russia's war financing and Iran's sanctions evasion; it passed shortly after co-sponsor Senator Lindsey Graham's death, with Ukrainian President Zelensky watching the vote from the Senate gallery.",
+    critics:"Some trade and foreign-policy analysts warn that 100% secondary tariffs on major economies like India and China could trigger serious trade retaliation and complicate other diplomatic priorities, even though supporters see that leverage as the point.",
+    statusTarget:"The House is not back in session until August 31, 2026, so House action is still pending.",
+    statusDetail:"Passed the Senate with an overwhelming bipartisan vote in early August 2026. The House has not yet taken it up; floor action is not expected before the chamber returns from recess August 31, 2026."
   }
 ];
 
@@ -1210,7 +1290,7 @@ const cases = [
     url:"https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf",
     argued:"November 5, 2025", decided:"February 20, 2026", vote:"6–3", majority:"Chief Justice Roberts", crossover:true,
     summary:"Ruled that the International Emergency Economic Powers Act (IEEPA) does not give the President authority to impose tariffs, striking down both the \"reciprocal\" tariffs and the fentanyl-related tariffs on Canada, Mexico, and China.",
-    why:"This forced the administration to look for other legal authority to keep tariffs in place — the tariff-related executive orders in the Timeline from late February 2026 onward were issued five days after this ruling, in direct response to it.",
+    why:"This forced the administration to look for other legal authority to keep tariffs in place — the tariff-related executive orders in the Timeline from late February 2026 onward were issued five days after this ruling, in direct response to it. Update, August 2026: the government has refunded roughly $100 billion of the ~$166 billion collected under the invalidated tariffs, with about $29 billion more in refund requests pending. Separately, the administration imposed new tariffs on 60 trading partners in late July under Section 301 — a different statute this ruling didn't touch — and a 25-state coalition sued in the Court of International Trade on August 3, 2026 arguing that move is an illegal attempt to revive the same tariff regime this case struck down.",
     decidedTxt:"That IEEPA's power to \"regulate... importation\" doesn't include the power to impose tariffs, because tariffs function as a form of taxation the Constitution reserves to Congress.",
     notDecidedTxt:"Whether tariffs imposed under other statutes (like Section 232 or Section 301, which give the President more explicit tariff authority) are valid — those remain unaffected and are the likely route forward for the administration.",
     supporters:"Importers, retailers, and separation-of-powers advocates across the spectrum welcomed the ruling as reining in the use of emergency powers for tax-like measures Congress never authorized.",
@@ -1223,7 +1303,7 @@ const cases = [
     url:"https://www.supremecourt.gov/opinions/25pdf/25-365_4hdj.pdf",
     argued:"April 1, 2026", decided:"June 30, 2026", vote:"6–3 on outcome (5–4 on constitutional rationale)", majority:"Chief Justice Roberts", crossover:true,
     summary:"Struck down the Day-1 executive order that sought to deny automatic citizenship to children born in the U.S. to undocumented or temporary-visa parents, holding the 14th Amendment's Citizenship Clause covers them.",
-    why:"One of the most consequential constitutional rulings of the term — it resolves a 14th Amendment question that's been settled law for over a century, and it came from a conservative-majority Court ruling against the administration on constitutional grounds.",
+    why:"One of the most consequential constitutional rulings of the term — it resolves a 14th Amendment question that's been settled law for over a century, and it came from a conservative-majority Court ruling against the administration on constitutional grounds. Update, August 2026: on August 3, 2026, the President signed two narrower follow-up executive orders — one restricting citizenship for children of foreign-government employees and designated \"alien enemies,\" another targeting \"birth tourism\" — testing the exceptions this ruling left open. Legal challenges are expected imminently.",
     decidedTxt:"That children born on U.S. soil to parents who are undocumented or on temporary visas are \"subject to the jurisdiction\" of the U.S. and are citizens at birth.",
     notDecidedTxt:"The 6-3 vote to strike the order splits differently (5-4) on the underlying constitutional reasoning — so the exact scope of the \"jurisdiction\" question isn't unanimous even among justices in the majority on the outcome.",
     supporters:"Immigrant-rights groups and constitutional scholars across much of the political spectrum called it a straightforward application of settled 14th Amendment text.",
@@ -1249,7 +1329,7 @@ const cases = [
     url:"https://www.supremecourt.gov/opinions/25pdf/25a312_5468.pdf",
     argued:null, decided:"June 29, 2026", vote:"5–4", majority:"Per curiam — Roberts and Kavanaugh joined Sotomayor, Kagan, and Jackson", crossover:true,
     summary:"Blocked, for now, Trump's attempted firing of Federal Reserve Governor Lisa Cook, ruling she's entitled to notice and a chance to respond to the charges against her before removal — but left open whether she can ultimately be removed.",
-    why:"The narrowest and most cross-ideological ruling in this batch, suggesting the Court sees the Fed as structurally different from agencies like the FTC — a distinction that matters enormously for the Fed's independence from politics.",
+    why:"The narrowest and most cross-ideological ruling in this batch, suggesting the Court sees the Fed as structurally different from agencies like the FTC — a distinction that matters enormously for the Fed's independence from politics. Update, August 2026: the White House sent Cook a new letter saying the President is \"considering\" removing her again and demanding a response to the underlying allegations within three weeks — signaling the larger removal-power question this ruling left open is likely to resurface soon.",
     decidedTxt:"That Cook could not be removed without any notice or opportunity to respond, and that she stays in her seat while her case continues.",
     notDecidedTxt:"Whether the President can ultimately fire a Fed Governor at all — that larger question remains unresolved.",
     supporters:"Economists and former Fed officials of both parties welcomed the outcome as preserving the Fed's independence from short-term political pressure, at least for now.",
@@ -1262,7 +1342,7 @@ const cases = [
     url:"https://www.supremecourt.gov/opinions/25pdf/24-109_21o3.pdf",
     argued:"October 15, 2025", decided:"April 29, 2026", vote:"6–3", majority:"Justice Alito", crossover:false,
     summary:"Ruled that a Louisiana congressional map drawn to include a second majority-Black district was an unconstitutional racial gerrymander, significantly raising the bar for future Voting Rights Act Section 2 claims.",
-    why:"Widely described as gutting what remained of the 1965 Voting Rights Act's protections against racial vote dilution — it immediately triggered redistricting fights in other Southern states.",
+    why:"Widely described as gutting what remained of the 1965 Voting Rights Act's protections against racial vote dilution — it immediately triggered redistricting fights in other Southern states. Update, August 2026: Mississippi lawmakers launched a new redistricting process on August 3, 2026 explicitly citing this ruling, raising concerns among voting-rights advocates that majority-Black legislative and congressional districts there could be dismantled next.",
     decidedTxt:"That plaintiffs relying on VRA Section 2 to justify race-conscious redistricting must now also prove the state was motivated by race rather than partisanship — a much harder evidentiary bar.",
     notDecidedTxt:"The ruling didn't formally strike down Section 2 of the Voting Rights Act itself, so it remains on the books, just much harder to use.",
     supporters:"The majority and its backers frame this as correcting an approach to redistricting that itself required unconstitutional race-based line-drawing.",
@@ -1502,7 +1582,667 @@ const agencyRules = [
     critics:"A coalition of states sued Interior, BOEM, and DOJ, arguing the TotalEnergies cancellation is an unlawful end-run around the court's ruling against the broader freeze, using one-off deals to reach the same result the court just blocked.",
     detail:"The states' lawsuit was filed June 2, 2026, and is pending in federal court.",
     crosslinks:[{label:"See the states' lawsuit in State Pushback →", view:"statepushback", elId:"pushback-offshore-wind-suit"}]
-  }
+  },
+{
+  id:"epa-ucmr6", agency:"EPA", ruleType:"Proposed Rule",
+  title:"Sixth Unregulated Contaminant Monitoring Rule (UCMR 6) for Public Water Systems",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/01/2026-13263",
+  metaLine:"Proposed July 1, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"EPA is proposing to require large and mid-size public water systems nationwide to test their drinking water for seven PFAS 'forever chemicals,' three pesticide breakdown products, and several other contaminants that aren't yet federally regulated. The rule only requires data collection and reporting — it doesn't set new legal limits on how much of these substances can be in tap water.",
+  why:"This is the data-gathering step EPA typically takes before deciding whether to regulate a contaminant, so the results could shape future drinking-water standards for PFAS and other chemicals nationwide.",
+  supporters:"The agency and water-safety advocates say routine nationwide testing is necessary to understand how widespread these contaminants are before deciding whether stricter limits are needed.",
+  critics:"Water utilities have raised concerns about the cost and complexity of testing for so many substances at once, and some critics worry that data collection alone doesn't guarantee any resulting action to limit these chemicals.",
+  detail:"EPA is accepting public comments on the proposal before deciding whether to finalize it.",
+  crosslinks:[]
+},
+{
+  id:"epa-nsr-public-participation", agency:"EPA", ruleType:"Proposed Rule",
+  title:"Minor New Source Review Public Participation Requirements for State Implementation Plans",
+  topic:"Energy & Environment",
+  url:"https://www.federalregister.gov/documents/2026/07/07/2026-13667/minor-new-source-review-program-air-permitting-public-participation-requirements-for-state",
+  metaLine:"Proposed July 7, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"EPA is proposing to let states decide their own public-comment procedures before approving permits for new or modified small industrial facilities that emit air pollution, instead of following one uniform federal requirement. States would still have to allow some public input, but the specific process would vary by state.",
+  why:"Minor source air permits cover thousands of smaller facilities like manufacturing plants and processing sites, so how much say nearby communities get before a facility is approved could shift significantly from state to state.",
+  supporters:"Supporters, including many state environmental agencies, argue that state-specific procedures cut red tape and let permitting move faster without compromising environmental review.",
+  critics:"Critics argue that a patchwork of state rules could weaken public input in states with looser standards, making it harder for nearby residents to weigh in before a polluting facility is approved.",
+  detail:"The rule is open for public comment before EPA finalizes it.",
+  crosslinks:[]
+},
+{
+  id:"epa-alabama-coal-ash", agency:"EPA", ruleType:"Proposed Rule",
+  title:"Alabama: Approval of State Coal Combustion Residuals (Coal Ash) Permit Program",
+  topic:"Energy & Environment",
+  url:"https://www.federalregister.gov/documents/2026/07/14/2026-14118/alabama-approval-of-state-coal-combustion-residuals-permit-program",
+  metaLine:"Proposed July 14, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"EPA is proposing to approve Alabama's state program for permitting coal ash disposal, handing primary oversight of this toxic power-plant waste to the state's environmental agency instead of EPA administering it directly. Coal ash contains heavy metals and other pollutants that can contaminate groundwater if not properly managed.",
+  why:"Coal ash disposal has been linked to groundwater contamination near power plants in several states, so the choice of federal versus state oversight can affect how strictly disposal sites are monitored and enforced.",
+  supporters:"Supporters say Alabama's program meets federal standards and that state regulators are better positioned to oversee local facilities efficiently.",
+  critics:"Critics, including environmental groups, often argue that state-run coal ash programs can be under-resourced or less rigorous than direct federal oversight, particularly on enforcement and groundwater monitoring.",
+  detail:"EPA is taking public comment on Alabama's program before deciding whether to grant approval.",
+  crosslinks:[{label:"Federal Coal Ash Permit Program (companion rule) →", view:"agencyrules", elId:"agency-epa-federal-coal-ash"}]
+},
+{
+  id:"epa-heavy-duty-engines", agency:"EPA", ruleType:"Proposed Rule",
+  title:"Amendments and Nonconformance Penalties for Model Year 2027+ Heavy-Duty Highway Engines",
+  topic:"Energy & Environment",
+  url:"https://www.federalregister.gov/documents/2026/07/14/2026-14112/amendments-and-nonconformance-penalties-for-model-year-2027-and-later-heavy-duty-highway-engines-and",
+  metaLine:"Proposed July 14, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"EPA is proposing to loosen compliance testing procedures and reduce penalties for diesel truck engines that don't fully meet emissions standards, starting with model year 2027 heavy-duty trucks. The changes would give engine manufacturers more flexibility in how they demonstrate compliance.",
+  why:"Heavy-duty trucks are a major source of smog-forming and diesel pollution, so changes to how strictly their emissions are tested and enforced can affect air quality, especially near highways, ports, and warehouses.",
+  supporters:"Engine manufacturers and the administration argue the current testing and penalty structure is overly rigid and that added flexibility helps companies meet standards without unnecessary compliance costs.",
+  critics:"Environmental and public-health advocates warn that loosening penalties for nonconforming engines could allow more polluting trucks on the road and undercut the intent of emissions standards.",
+  detail:"The proposal is open for public comment before EPA issues a final rule.",
+  crosslinks:[]
+},
+{
+  id:"epa-federal-coal-ash", agency:"EPA", ruleType:"Proposed Rule",
+  title:"Federal Coal Combustion Residuals (Coal Ash) Permit Program; General Permit Provisions",
+  topic:"Energy & Environment",
+  url:"https://www.federalregister.gov/documents/2026/07/14/2026-14115/hazardous-and-solid-waste-management-system-disposal-of-coal-combustion-residuals-from-electric",
+  metaLine:"Proposed July 14, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"EPA is proposing changes to the federal backstop coal ash permitting program — the program that applies in states without their own EPA-approved permitting system — adding new compliance flexibility for utilities that store or dispose of coal ash. This is a companion action to state-level approvals like Alabama's, covering states that haven't taken over their own program.",
+  why:"Coal ash is one of the largest categories of industrial waste in the country, and how the federal backstop program is run affects environmental oversight in every state that hasn't set up its own EPA-approved program.",
+  supporters:"Utility companies and supporters say added flexibility reduces compliance burden while still keeping ash disposal within federal safety standards.",
+  critics:"Environmental groups typically argue that added flexibility in coal ash rules risks weaker groundwater protections at plants that store the waste, especially at older or unlined disposal sites.",
+  detail:"EPA is accepting public comments before finalizing the rule.",
+  crosslinks:[{label:"Alabama Coal Combustion Residuals Permit Program (companion rule) →", view:"agencyrules", elId:"agency-epa-alabama-coal-ash"}]
+},
+{
+  id:"epa-pce-ctc-extension", agency:"EPA", ruleType:"Final Rule",
+  title:"Perchloroethylene (PCE) and Carbon Tetrachloride (CTC) Compliance Date Extensions",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/28/2026-15192/perchloroethylene-pce-and-carbon-tetrachloride-ctc-regulation-under-the-toxic-substances-control-act",
+  metaLine:"Published July 28, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"EPA finalized an extension of the compliance deadlines industry must meet under risk-management rules for two solvent chemicals — perchloroethylene (PCE), used in dry cleaning, and carbon tetrachloride (CTC), used in manufacturing — both linked to cancer and other health risks. Businesses using these chemicals now have more time before they must fully comply with existing safety requirements.",
+  why:"PCE and CTC risk-management rules were adopted to limit worker and public exposure to chemicals with serious long-term health risks, so delaying compliance deadlines directly affects how soon those protections take effect.",
+  supporters:"The administration and affected industries argue that businesses, especially small dry cleaners, need more time and technical support to meet the requirements without shutting down operations.",
+  critics:"Public-health advocates argue that delaying compliance means continued exposure to cancer-linked chemicals for workers and nearby communities during the extension period.",
+  detail:"The extended deadlines are now in effect; no legal challenge has been filed yet, though advocacy groups have criticized the delay.",
+  crosslinks:[]
+},
+{
+  id:"epa-snur-chemical-batches", agency:"EPA", ruleType:"Proposed Rule",
+  title:"Significant New Use Rules on Certain Chemical Substances (Batches 26-3 and 26-4)",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/23/2026-14877/significant-new-use-rules-on-certain-chemical-substances-26-3",
+  metaLine:"Proposed July 23 & 30, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"EPA is proposing two routine batches of new-use restrictions under the Toxic Substances Control Act, covering newly approved industrial chemicals. Companies would have to notify EPA before using these chemicals in new ways not already reviewed, giving the agency a chance to evaluate any new risks before they occur.",
+  why:"These significant new use rules are a routine but important part of how EPA tracks emerging industrial chemicals, helping ensure new uses of a chemical get reviewed even after the chemical itself has already been approved.",
+  supporters:"EPA and chemical-safety advocates support these routine notification requirements as basic guardrails that let the agency catch new risks before they become widespread.",
+  critics:"Industry groups sometimes argue that added notification requirements slow down bringing new chemical applications to market, though this type of rule is not typically highly controversial.",
+  detail:"Both batches are open for public comment before EPA finalizes them.",
+  crosslinks:[]
+},
+{
+  id:"epa-carbon-nanotubes-snur", agency:"EPA", ruleType:"Final Rule",
+  title:"Significant New Use Rule; Multi-Walled Carbon Nanotubes",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/24/2026-14994/significant-new-use-rule-on-a-certain-chemical-substance-multi-walled-carbon-nanotubes",
+  metaLine:"Published July 24, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"EPA finalized a rule restricting new industrial uses of multi-walled carbon nanotubes, a nanomaterial used in advanced manufacturing that some research links to asbestos-like fiber toxicity. Companies must now notify EPA before using the material in ways not already reviewed.",
+  why:"Nanomaterials like carbon nanotubes are increasingly used in electronics, batteries, and composites, and this rule reflects EPA's effort to keep pace with health-and-safety review for a fast-growing but not fully understood category of materials.",
+  supporters:"EPA and public-health researchers support the rule as a precautionary step given emerging evidence of fiber-related toxicity risks similar to concerns once raised about asbestos.",
+  critics:"Some manufacturers have raised concerns that added notification requirements could slow innovation in a fast-moving materials sector, though this rule has not drawn significant organized opposition.",
+  detail:"The rule takes effect 30 days after publication; no legal challenge has been filed.",
+  crosslinks:[]
+},
+{
+  id:"epa-bacteriophage-exemption", agency:"EPA", ruleType:"Final Rule",
+  title:"Bacteriophage (EcoPhage) Exemptions From Pesticide Tolerance Requirements",
+  topic:"Agriculture & Environment",
+  url:"https://www.federalregister.gov/documents/2026/07/14/2026-14114/bacteriophage-active-against-xanthomonas-campestris-pv-vesicatoriaecophage-and-bacteriophage-active",
+  metaLine:"Published July 14, 2026 &nbsp;·&nbsp; Effective immediately",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"EPA finalized an exemption for two virus-based biopesticides, known as bacteriophages, from residue-tolerance limits on food crops. These products work by targeting specific bacteria that cause plant disease and are considered low-risk to humans since they don't affect other organisms.",
+  why:"This is a routine but growing category of pest control — biopesticides are seen as a lower-risk alternative to traditional chemical pesticides, and tolerance exemptions like this one make it easier for farmers to use them.",
+  supporters:"EPA and agricultural groups support the exemption because bacteriophage-based products are highly targeted and pose minimal risk to human health or the environment compared to conventional pesticides.",
+  critics:"This type of narrow, low-risk exemption has not drawn significant public opposition.",
+  detail:"The exemption is now in effect; this is a routine, low-controversy pesticide-tolerance action.",
+  crosslinks:[]
+},
+{
+  id:"epa-epyrifenacil-correction", agency:"EPA", ruleType:"Final Rule",
+  title:"Epyrifenacil; Pesticide Tolerances; Correction",
+  topic:"Agriculture & Environment",
+  url:"https://www.federalregister.gov/documents/2026/07/28/2026-15191/epyrifenacil-pesticide-tolerances-correction",
+  metaLine:"Published July 28, 2026 &nbsp;·&nbsp; Effective immediately",
+  status:"on-track", statusLabel:"Final — Technical Correction",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"EPA issued a technical correction to a pesticide tolerance rule for the herbicide epyrifenacil that was originally published earlier in 2026. This action fixes an error in the earlier rule rather than changing any underlying policy.",
+  why:"Technical corrections like this one are routine housekeeping that keep the regulatory text accurate — they don't reflect a new policy decision or change in direction.",
+  supporters:"EPA issues corrections like this to make sure the official rule matches its intended technical requirements.",
+  critics:"This type of correction is procedural and has not drawn any organized opposition.",
+  detail:"This is only a correction to an existing 2026 rule, not a new policy action, and takes effect immediately.",
+  crosslinks:[]
+},
+{
+  id:"fws-noaa-harm-definition", agency:"FWS/NOAA", ruleType:"Final Rule",
+  title:"Rescinding the Definition of 'Harm' Under the Endangered Species Act",
+  topic:"Wildlife & Conservation",
+  url:"https://www.federalregister.gov/documents/2026/07/14/2026-14195/rescinding-the-definition-of-harm-under-the-endangered-species-act",
+  metaLine:"Published July 14, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"FWS and NOAA finalized a rule that reverses a decades-old definition treating habitat destruction alone as illegal 'harm' to an endangered species under the Endangered Species Act. Going forward, only directly killing or injuring an individual animal would count as prohibited harm — destroying the habitat it depends on to survive would not, on its own, violate the law.",
+  why:"This definition was upheld by the Supreme Court in a landmark 1995 case and has been a primary legal tool for protecting endangered species from habitat loss, which is the leading cause of species decline; narrowing it significantly changes what activities are restricted on private and public land near protected species.",
+  supporters:"The administration and some landowner and industry groups argue the old definition stretched the law's plain text too far and imposed costly restrictions on farming, construction, and resource development based on habitat effects rather than direct harm to an animal.",
+  critics:"Conservation groups argue this rescinds one of the Endangered Species Act's most important protections, since habitat loss — not direct killing — is the primary driver of extinction risk for most listed species, and warn the rule invites legal challenge given the Supreme Court's earlier ruling upholding the old definition.",
+  detail:"Legal challenges are considered likely given that the rescinded definition was previously upheld by the Supreme Court, though no lawsuit has been confirmed yet.",
+  crosslinks:[]
+},
+{
+  id:"fws-lynx-critical-habitat", agency:"FWS", ruleType:"Final Rule",
+  title:"Revised Critical Habitat Designation for the Canada Lynx",
+  topic:"Wildlife & Conservation",
+  url:"https://www.federalregister.gov/documents/2026/07/16/2026-14299/endangered-and-threatened-wildlife-and-plants-revised-designation-of-critical-habitat-for-the",
+  metaLine:"Published July 16, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"FWS finalized a revised critical habitat designation covering roughly 14,000 square miles across several western states for the Canada lynx, a threatened species. The designation identifies areas considered essential to the lynx's survival and recovery, which triggers additional environmental review for federal actions in those areas.",
+  why:"Critical habitat designations don't ban activity outright, but they require extra federal review for projects like logging, mining, or infrastructure within the designated area, which can affect land use planning across a large stretch of the West.",
+  supporters:"Wildlife agencies and conservation advocates support the designation as a science-based step toward helping the lynx population recover in areas it still depends on.",
+  critics:"Some landowners, timber and energy interests, and state officials in the affected states argue the designation covers more land than necessary and could add permitting delays and costs for otherwise unrelated projects.",
+  detail:"Large critical habitat designations like this one are frequently challenged in court by affected landowners or industry groups, though no specific lawsuit has been confirmed yet.",
+  crosslinks:[]
+},
+{
+  id:"fws-grizzly-bear-4d", agency:"FWS", ruleType:"Proposed Rule",
+  title:"Grizzly Bear Listing — Revised Section 4(d) Protective Regulations",
+  topic:"Wildlife & Conservation",
+  url:"https://www.federalregister.gov/documents/2026/07/17/2026-14450/endangered-and-threatened-wildlife-and-plants-grizzly-bear-listing-on-the-list-of-endangered-and",
+  metaLine:"Proposed July 17, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"FWS is proposing revised management rules for grizzly bears that would adjust what activities — including certain hunting and land-management practices — are allowed in areas where the species is protected. Grizzly bear management is one of the most politically contested wildlife issues in the West.",
+  why:"Grizzly bear rules sit at the center of a long-running fight between ranchers and state wildlife agencies, who want more local control and flexibility, and conservation groups, who argue the species still needs strong federal protection to fully recover.",
+  supporters:"Ranching interests and some state wildlife agencies support giving states more flexibility to manage grizzly populations, including through regulated hunting in some areas.",
+  critics:"Conservation groups argue grizzly populations remain vulnerable in much of their historic range and warn that loosening protections could reverse decades of recovery progress.",
+  detail:"The proposal is open for public comment; given the history of this issue, both the outcome and any final rule are likely to be closely watched and potentially challenged.",
+  crosslinks:[]
+},
+{
+  id:"fws-blanket-rule-removal", agency:"FWS", ruleType:"Final Rule",
+  title:"Removing the 'Blanket Rule' Default Protection for Newly Listed Threatened Species",
+  topic:"Wildlife & Conservation",
+  url:"https://www.federalregister.gov/documents/2026/07/21/2026-14633/endangered-and-threatened-wildlife-and-plants-regulations-pertaining-to-endangered-and-threatened",
+  metaLine:"Published July 21, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"FWS finalized a rule eliminating the 'blanket rule,' which automatically extended the same full protections given to endangered species to newly listed threatened species — the next tier down. Going forward, protections for each newly listed threatened species must be written individually, a process that takes longer and can leave a species with weaker interim protection while a custom rule is developed.",
+  why:"Threatened species make up a large share of Endangered Species Act listings, so removing the automatic default protection changes how quickly and how strongly a newly listed species is protected the moment it's added to the list.",
+  supporters:"The administration argues tailored, species-specific protections are more precise and appropriately calibrated than a one-size-fits-all default, and can reduce unnecessary restrictions on activity that doesn't actually threaten a given species.",
+  critics:"Conservation groups warn that removing the automatic default leaves newly listed species with a protection gap while individualized rules are drafted, a process that can take years, potentially harming species during a critical early period.",
+  detail:"Given the significance of this change to how new listings are protected, legal challenges are considered likely, though none has been confirmed yet.",
+  crosslinks:[]
+},
+{
+  id:"fws-critical-habitat-economic-weight", agency:"FWS", ruleType:"Final Rule",
+  title:"Revised Regulations for Designating Critical Habitat (Section 4(b)(2))",
+  topic:"Wildlife & Conservation",
+  url:"https://www.federalregister.gov/documents/2026/07/21/2026-14629/endangered-and-threatened-wildlife-and-plants-regulations-for-designating-critical-habitat",
+  metaLine:"Published July 21, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"FWS finalized changes to how much weight economic impact — to industry, landowners, and developers — gets when the agency decides how much land to designate as protected critical habitat for an endangered or threatened species. The revised approach gives economic cost analysis a larger role in shaping the size and location of habitat designations.",
+  why:"How much economic cost factors into habitat decisions has long been a flashpoint in endangered species policy, since it directly affects how much land ends up protected versus available for development, farming, or resource extraction.",
+  supporters:"The administration and industry groups argue habitat designations should account more fully for real-world economic impact so protections don't impose disproportionate costs on landowners and local economies.",
+  critics:"Conservation groups argue that giving economic cost more weight risks shrinking habitat designations below what's scientifically necessary for a species to recover, prioritizing cost savings over biological need.",
+  detail:"This kind of change to the habitat-designation formula has historically drawn legal challenges, and similar disputes are considered likely here, though none has been confirmed yet.",
+  crosslinks:[]
+},
+{
+  id:"doi-natural-resource-damages", agency:"DOI", ruleType:"Final Rule",
+  title:"Natural Resource Damages for Hazardous Substances (Type A Procedures)",
+  topic:"Energy & Environment",
+  url:"https://www.federalregister.gov/documents/2026/07/13/2026-14052/natural-resource-damages-for-hazardous-substances",
+  metaLine:"Published July 13, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"The Interior Department finalized revisions to the simplified 'Type A' process federal agencies use to estimate how much money polluters owe the public after contaminating natural resources — for example, after a chemical spill kills fish in a river. The update streamlines the model used to calculate those damages in simpler, smaller-scale cases.",
+  why:"These procedures determine how compensation is calculated when the public loses the use of natural resources like clean water, fish, or wildlife habitat due to pollution, so changes to the underlying formula can affect how much responsible parties end up paying.",
+  supporters:"The administration and agencies overseeing these cases say updated, streamlined procedures reduce the time and cost of resolving simpler natural-resource-damage claims.",
+  critics:"Some environmental advocates express concern that streamlined damage calculations could undervalue the true cost of environmental harm in some cases, though this rule has not drawn major organized opposition.",
+  detail:"The rule is now in effect; it is a procedural update and no legal challenge is currently known.",
+  crosslinks:[]
+},
+{
+  id:"dhs-fixed-time-fji", agency:"DHS", ruleType:"Final Rule",
+  title:"Establishing a Fixed Time Period of Admission for F, J, and I Nonimmigrants",
+  topic:"Immigration Enforcement",
+  url:"https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant",
+  metaLine:"Published July 17, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"DHS finalized a rule replacing the current open-ended 'duration of status' for international students (F visa), exchange visitors (J visa), and foreign journalists (I visa) with fixed expiration dates. Instead of being authorized to stay for as long as they maintain their status, these visa holders would now need to file a formal application to extend their stay before a set deadline.",
+  why:"Millions of international students and exchange visitors currently rely on duration-of-status rules to stay in the U.S. throughout their program without a fixed expiration date, so this change adds a new administrative deadline and paperwork requirement that could affect their ability to complete degrees or programs without interruption.",
+  supporters:"The administration argues fixed admission periods improve oversight and make it easier to track and enforce when someone's authorized stay has ended, reducing the risk of visa overstays.",
+  critics:"Universities and immigration advocates warn the change adds bureaucratic risk and processing delays for students and researchers, and that a similar proposal in the past drew significant opposition and legal challenges.",
+  detail:"A similar rule was proposed and litigated in prior years, so legal challenges to this version are considered likely, though none has been confirmed yet.",
+  crosslinks:[]
+},
+{
+  id:"dhs-public-charge-rescind", agency:"DHS", ruleType:"Final Rule",
+  title:"Public Charge Ground of Inadmissibility (Rescinding the 2022 Rule)",
+  topic:"Immigration Enforcement",
+  url:"https://www.federalregister.gov/documents/2026/07/20/2026-14539/public-charge-ground-of-inadmissibility",
+  metaLine:"Published July 20, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"DHS finalized changes to the 'public charge' rule, which determines whether someone can be denied a green card or visa for having used, or being likely to use, public benefits like Medicaid or food assistance. This rule reworks the more lenient 2022 version, moving the standard back toward a stricter approach to weighing benefits use in immigration decisions.",
+  why:"The public charge rule directly affects immigration decisions for many green card and visa applicants, and it has swung significantly between recent administrations, creating uncertainty for immigrants and their families about which benefits are safe to use without risking their immigration status.",
+  supporters:"The administration argues a stricter public charge standard ensures immigrants admitted to the U.S. are self-sufficient and don't become a long-term burden on public assistance programs.",
+  critics:"Immigrant-rights and public-health advocates warn that stricter public charge rules create a chilling effect, discouraging eligible immigrant families — including U.S. citizen children — from using benefits like healthcare and nutrition assistance out of fear it will hurt their immigration status.",
+  detail:"Given the history of legal challenges to public charge rule changes under prior administrations, litigation is considered likely, though none has been confirmed yet for this version.",
+  crosslinks:[]
+},
+{
+  id:"dhs-asylum-referrals-no-interview", agency:"DHS", ruleType:"Final Rule",
+  title:"Affirmative Asylum Referrals Without Interview",
+  topic:"Immigration Enforcement",
+  url:"https://www.federalregister.gov/documents/2026/07/28/2026-15190/affirmative-asylum-referrals-without-interview",
+  metaLine:"Published July 28, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"fail"}],
+  summary:"DHS finalized a rule allowing USCIS to refer certain asylum applications directly to immigration court without first conducting the standard interview with an asylum officer. Previously, most affirmative asylum applicants would have a chance to explain their case to an asylum officer before any referral to court.",
+  why:"The asylum-officer interview has traditionally been applicants' first opportunity to present their case in a less adversarial setting than immigration court, so skipping it for some applicants changes how — and how quickly — their asylum claims get decided.",
+  supporters:"The administration argues that skipping the interview step for certain cases speeds up an asylum system with a large case backlog and directs limited resources toward more efficient case processing.",
+  critics:"Immigration advocates warn that removing the interview step reduces an important opportunity for applicants to present evidence and can push more people into the more adversarial immigration court process without adequate preparation.",
+  detail:"Legal challenges are considered likely given the significance of this procedural change to the asylum process, though none has been confirmed yet.",
+  crosslinks:[]
+},
+{
+  id:"dhs-eb5-automatic-revocation", agency:"DHS", ruleType:"Proposed Rule",
+  title:"EB-5 Reform and Integrity Act — Automatic Revocation of Immigrant Investor Petitions",
+  topic:"Immigration Enforcement",
+  url:"https://www.federalregister.gov/documents/2026/07/02/2026-13392/eb-5-reform-and-integrity-act-of-2022-ensuring-the-integrity-of-the-eb-5-program-automatic",
+  metaLine:"Proposed July 2, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"DHS is proposing rules implementing automatic-revocation provisions of the EB-5 Reform and Integrity Act for the EB-5 investor-visa program, under which foreign nationals can obtain a green card by making a qualifying investment in a U.S. business or project. Under the proposal, an investor's approved petition could be automatically revoked if their underlying project later fails required compliance checks.",
+  why:"The EB-5 program has faced scrutiny in the past over fraud and mismanaged investment projects, so automatic-revocation rules aim to tie an investor's immigration status more directly to whether their investment project stays in compliance over time.",
+  supporters:"The administration and program-integrity advocates argue automatic revocation closes a loophole that let investors keep their immigration benefit even after their underlying project fell out of compliance or collapsed.",
+  critics:"Immigration attorneys and some investors warn automatic revocation could unfairly penalize investors who did nothing wrong themselves but were nonetheless invested in a project that later ran into problems for other reasons.",
+  detail:"The rule is open for public comment before DHS finalizes it.",
+  crosslinks:[]
+},
+{
+  id:"dhs-counter-uas-authority", agency:"DHS/DOJ", ruleType:"Final Rule",
+  title:"Counter-UAS Authority for State, Local, Tribal, and Territorial Law Enforcement (SAFER SKIES Act)",
+  topic:"National Security",
+  url:"https://www.federalregister.gov/documents/2026/07/06/2026-13609/counter-uas-authority-for-state-local-tribal-and-territorial-law-enforcement-and-correctional",
+  metaLine:"Published July 6, 2026 &nbsp;·&nbsp; Effective 30 days after publication",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"DHS and DOJ finalized a rule authorizing state, local, tribal, and correctional law-enforcement agencies — not just federal agencies — to detect and disable civilian drones flying over their jurisdictions, under a new federal framework created by the SAFER SKIES Act. This expands who can legally counter unauthorized drone activity beyond federal agencies alone.",
+  why:"Drones have increasingly been used to smuggle contraband into prisons, disrupt airports, and surveil sensitive sites, so expanding counter-drone authority to more law-enforcement agencies changes who can act quickly against a drone threat rather than waiting for federal responders.",
+  supporters:"Law-enforcement agencies and the administration argue that giving state, local, and correctional agencies this authority closes a response gap, since federal counter-drone teams can't always respond quickly enough to local incidents.",
+  critics:"Civil-liberties advocates raise concerns about expanding the number of agencies authorized to detect and disable drones, including questions about oversight, potential misuse near lawful activity, and how privacy is protected in the process.",
+  detail:"The rule is now in effect; implementation guidance for the newly authorized agencies is expected in the coming months.",
+  crosslinks:[]
+},
+{
+  id:"hhs-lgbtqi-placement-rescission", agency:"HHS/ACF", ruleType:"Final Rule",
+  title:"Rescission of Designated Placement Requirements for LGBTQI+ Children in Foster Care",
+  topic:"Civil Rights",
+  url:"https://www.federalregister.gov/documents/2026/07/14/2026-14131",
+  metaLine:"Published July 14, 2026 &nbsp;·&nbsp; In effect",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"HHS finalized the removal of a 2024 requirement that child-welfare agencies receiving Title IV-E funds place LGBTQI+ children in foster care only with families shown able to support their well-being. That placement standard no longer applies, leaving placement decisions to each state's existing foster-care licensing standards without an LGBTQI+-specific requirement.",
+  why:"For LGBTQI+ youth in foster care, this removes a federal requirement aimed specifically at ensuring supportive placements; the practical effect now depends heavily on each state's own child-welfare rules.",
+  supporters:"The administration argues the requirement exceeded HHS's statutory authority and imposed an ideological test on foster families rather than focusing on basic child welfare and safety.",
+  critics:"Child-welfare and LGBTQI+ advocacy groups warn the rescission removes a safeguard meant to reduce placement instability and harm for a group of foster youth that research shows faces elevated risks of mistreatment.",
+  detail:"No legal challenge has been filed yet; the rule took effect upon publication.",
+  crosslinks:[]
+},
+{
+  id:"hhs-vocational-education-nondiscrimination-rescission", agency:"HHS", ruleType:"Final Rule",
+  title:"Rescission of Guidelines on Discrimination in Vocational Education Programs",
+  topic:"Civil Rights",
+  url:"https://www.federalregister.gov/documents/2026/07/23/2026-14893",
+  metaLine:"Published July 23, 2026 &nbsp;·&nbsp; In effect",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"HHS rescinded decades-old guidelines that spelled out how HHS-funded vocational education programs should avoid discriminating on the basis of race, color, national origin, sex, or disability. The underlying civil-rights statutes still apply; this action removes the specific implementing guidance HHS had used to interpret and enforce them in vocational programs.",
+  why:"Vocational and career-training programs that receive HHS funding lose a detailed federal roadmap for what compliance with anti-discrimination law looks like, which could change how complaints are evaluated.",
+  supporters:"The administration says the guidelines were outdated, restated statutory requirements in an overly prescriptive way, and are unnecessary given HHS's general civil-rights enforcement authority.",
+  critics:"Civil-rights advocates argue the guidelines gave students and program administrators concrete, practical standards, and that removing them makes discrimination harder to identify and challenge.",
+  detail:"No legal challenge has been filed yet.",
+  crosslinks:[]
+},
+{
+  id:"hhs-title-vi-rescission", agency:"HHS", ruleType:"Final Rule",
+  title:"Rescinding Portions of HHS Title VI Regulations (Disparate Impact)",
+  topic:"Civil Rights",
+  url:"https://www.federalregister.gov/documents/2026/07/24/2026-15000",
+  metaLine:"Published July 24, 2026 &nbsp;·&nbsp; In effect",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"HHS removed provisions in its Title VI regulations that allowed discrimination claims to be based on 'disparate impact' — policies that are neutral on their face but affect one racial or ethnic group more than another — rather than requiring proof of intentional discrimination. HHS says this aligns its rules with Executive Order 14281 and what it considers the original text of Title VI.",
+  why:"This changes what counts as illegal discrimination under HHS-funded programs, including hospitals and health programs receiving federal funds — intent to discriminate would now generally need to be shown, rather than just an unequal effect.",
+  supporters:"The administration argues disparate-impact liability was a judicial and regulatory add-on never authorized by Title VI's text, which only prohibits intentional discrimination.",
+  critics:"Civil-rights groups counter that disparate-impact analysis has been a core enforcement tool for decades and that removing it will make it far harder to challenge policies that disproportionately harm minority communities, even when discriminatory intent can't be proven.",
+  detail:"No legal challenge has been filed yet.",
+  crosslinks:[{label:"DOL Title VI Regulations Rescission (companion action) →", view:"agencyrules", elId:"agency-dol-title-vi-rescission"}]
+},
+{
+  id:"cms-medicaid-hold-harmless-threshold", agency:"HHS/CMS", ruleType:"Proposed Rule",
+  title:"Medicaid Indirect Hold-Harmless Threshold for Health Care-Related Taxes",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/23/2026-14897",
+  metaLine:"Proposed July 23, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"CMS is proposing new standards for determining when a state health care-related tax counts as an 'indirect hold-harmless' arrangement — essentially a tax structured so the taxed providers are guaranteed to get the money back through Medicaid payments. The change implements a provision of the 2025 tax and budget law and would affect how much states can raise this way to fund their share of Medicaid.",
+  why:"States use provider taxes to help pay for Medicaid; tightening the hold-harmless threshold could limit how much some states can raise, potentially affecting Medicaid funding and provider payments.",
+  supporters:"The administration says a tighter hold-harmless standard closes a loophole that let states use these taxes to draw down more federal matching funds than intended.",
+  critics:"State Medicaid officials and hospital groups warn a stricter threshold could reduce funding available for Medicaid programs, particularly in states that rely heavily on provider taxes.",
+  detail:"The proposal is open for public comment; no final rule has been issued.",
+  crosslinks:[]
+},
+{
+  id:"cms-physician-fee-schedule-2027", agency:"HHS/CMS", ruleType:"Proposed Rule",
+  title:"CY 2027 Medicare Physician Fee Schedule and Part B Payment Policies",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/16/2026-14327",
+  metaLine:"Proposed July 16, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"CMS is proposing 2027 Medicare payment rates for physicians and other Part B providers, along with updates to the Medicare Shared Savings Program (which lets groups of providers coordinate care as Accountable Care Organizations) and the Prescription Drug Inflation Rebate Program, which requires drug manufacturers to pay rebates when they raise prices faster than inflation.",
+  why:"These annual updates affect how much doctors are paid for treating Medicare patients and how aggressively the government penalizes drug price increases, which can ripple into what patients pay and which providers accept Medicare.",
+  supporters:"The administration and CMS present the rule as a routine, data-driven annual update that keeps Medicare payment accurate and holds drug manufacturers accountable for above-inflation price increases.",
+  critics:"Physician groups often argue proposed payment updates don't keep pace with rising practice costs, while some industry groups raise concerns about the scope of the ACO and rebate program changes.",
+  detail:"The proposal is open for public comment before CMS issues a final rule later in 2026.",
+  crosslinks:[]
+},
+{
+  id:"cms-hospital-outpatient-pps-2027", agency:"HHS/CMS", ruleType:"Proposed Rule",
+  title:"CY 2027 Hospital Outpatient and Ambulatory Surgical Center Payment Rule",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/07/2026-13656",
+  metaLine:"Proposed July 7, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"CMS is proposing 2027 Medicare payment rates for hospital outpatient departments and ambulatory surgical centers, along with updates to hospital price-transparency data requirements, prior-authorization policies, and quality-reporting rules.",
+  why:"This determines how much Medicare pays for outpatient hospital and same-day surgery care, and shapes how easily patients and researchers can see hospital prices in advance.",
+  supporters:"CMS frames the rule as continuing efforts to make hospital pricing more transparent and payment more efficient, while streamlining prior-authorization processes.",
+  critics:"Hospital groups often push back on proposed payment levels as insufficient, while patient advocates watch closely whether price-transparency and prior-authorization provisions are strengthened or weakened.",
+  detail:"The proposal is open for public comment before a final rule is issued later in 2026.",
+  crosslinks:[]
+},
+{
+  id:"cms-home-health-pps-2027", agency:"HHS/CMS", ruleType:"Proposed Rule",
+  title:"CY 2027 Home Health Payment Rate Update and Behavior Adjustment",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/06/2026-13602",
+  metaLine:"Proposed July 6, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"CMS is proposing the annual update to Medicare home health payment rates for 2027, including a 'behavior adjustment' that would reduce payments to offset changes in how home health agencies document and code patient care under a payment model introduced in prior years. The rule also updates durable medical equipment enrollment policies.",
+  why:"The behavior adjustment can mean lower per-visit payments for home health agencies, which patient advocates and providers say could affect access to home-based care, especially in rural areas.",
+  supporters:"CMS says the behavior adjustment is required to keep total home-health spending at the level Congress intended, offsetting coding and documentation changes that increased payments beyond what actual patient needs justify.",
+  critics:"Home health agencies and patient advocacy groups argue repeated behavior adjustments cut reimbursement in ways that don't reflect real care costs and could reduce access to home health services.",
+  detail:"The proposal is open for public comment before CMS finalizes 2027 rates later in the year.",
+  crosslinks:[]
+},
+{
+  id:"fda-orange-juice-standard", agency:"HHS/FDA", ruleType:"Final Rule",
+  title:"Modernized Standard of Identity for Pasteurized Orange Juice",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/20/2026-14573",
+  metaLine:"Published July 20, 2026 &nbsp;·&nbsp; In effect",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pass"}],
+  summary:"FDA updated the legal definition of 'orange juice' by lowering the minimum required soluble-solids content from 10.5° to 10° Brix (a measure of sugar/juice concentration) and allowing up to 15% mandarin juice to be blended in while the product is still labeled orange juice. This is a routine update to a decades-old food standard.",
+  why:"Standards of identity determine what a product can legally be called on the label, so this changes what's allowed to be sold as 'orange juice' without additional labeling disclosures.",
+  supporters:"FDA and juice producers say the update reflects modern citrus-growing and blending practices and gives manufacturers more flexibility without misleading consumers.",
+  critics:"Some consumer and citrus-industry voices may prefer the stricter historical standard, arguing changes to long-standing identity standards should be made cautiously to preserve product consistency and consumer expectations.",
+  detail:"The rule is final and in effect; no legal challenge has been reported.",
+  crosslinks:[]
+},
+{
+  id:"fda-color-additive-revocations", agency:"HHS/FDA", ruleType:"Final/Proposed",
+  title:"Revocation of Citrus Red No. 2 and Orange B Color Additive Approvals",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/23/2026-14910",
+  metaLine:"Published/Proposed July 23, 2026 &nbsp;·&nbsp; Partly in effect, partly proposed",
+  status:"on-track", statusLabel:"Mostly Final — Routine Cleanup",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pass"}],
+  summary:"FDA is revoking two color additive approvals that certification data shows have gone essentially unused for years: Citrus Red No. 2, once used to dye orange peels, and Orange B, used to color hot dog and sausage casings. The Orange B revocation is final; the Citrus Red No. 2 revocation is a separate, still-proposed action.",
+  why:"Because both dyes are already out of commercial use, this is largely a housekeeping change to FDA's list of approved color additives rather than a shift affecting products currently on shelves.",
+  supporters:"FDA and food-safety officials frame this as routine cleanup of unused approvals, removing regulatory clutter without any real-world market impact.",
+  critics:"There is little organized opposition expected, though some may ask why approvals for unused substances weren't revoked sooner, or want assurance the same review standard applies to additives still in active use.",
+  detail:"The Orange B revocation is a final rule now in effect; the related Citrus Red No. 2 revocation remains a separate proposed rule still open for comment.",
+  crosslinks:[]
+},
+{
+  id:"dol-title-vi-rescission", agency:"DOL", ruleType:"Final Rule",
+  title:"Rescinding Portions of DOL Title VI Regulations (Disparate Impact)",
+  topic:"Civil Rights",
+  url:"https://www.federalregister.gov/documents/2026/07/02/2026-13371",
+  metaLine:"Published July 2, 2026 &nbsp;·&nbsp; In effect",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"DOL removed provisions in its Title VI regulations that permitted discrimination claims based on 'disparate impact' — a facially neutral policy that affects one racial or ethnic group more than another — rather than requiring proof of intentional discrimination. DOL says the change aligns its regulations with what it considers Title VI's original text and with Executive Order 14281.",
+  why:"This changes the standard used to evaluate discrimination complaints against DOL-funded programs, such as job-training programs, generally requiring proof of intent rather than just unequal impact.",
+  supporters:"The administration argues disparate-impact liability was never authorized by Title VI's actual text, which prohibits intentional discrimination, and that agencies had improperly expanded it through regulation.",
+  critics:"Civil-rights advocates argue disparate-impact analysis has been a key tool for identifying discriminatory policies for decades, and that requiring proof of intent will make many forms of discrimination far harder to challenge.",
+  detail:"No legal challenge has been filed yet.",
+  crosslinks:[{label:"HHS Title VI Regulations Rescission (companion action) →", view:"agencyrules", elId:"agency-hhs-title-vi-rescission"}]
+},
+{
+  id:"osha-carcinogen-standards-reopening", agency:"DOL/OSHA", ruleType:"Proposed Rule",
+  title:"Reopened Comment Periods on 15 Workplace Carcinogen and Toxic Substance Standards",
+  topic:"Public Health",
+  url:"https://www.federalregister.gov/documents/2026/07/22/2026-14839",
+  metaLine:"Comment periods reopened July 22–28, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Reopened",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"OSHA reopened public comment on proposed revisions to its exposure standards for 15 workplace carcinogens and toxic substances, including asbestos, benzene, lead, ethylene oxide, and formaldehyde, following review by its Advisory Committee on Construction Safety and Health. Reopening the comment period doesn't itself change any exposure limit; it extends the process before OSHA can act on revisions to any of these standards.",
+  why:"These standards set legal limits on how much of these substances workers can be exposed to on the job, so eventual changes could affect worker safety protections across many industries.",
+  supporters:"OSHA says reopening comment ensures it has current data and stakeholder input, particularly from the construction industry, before making any changes to complex, decades-old exposure standards.",
+  critics:"Worker-safety advocates want to see these standards strengthened based on updated science, while some industry groups have pushed for more flexibility, and both sides are watching which direction OSHA moves on each substance.",
+  detail:"This action covers 15 separate standards under review, not one single rule; reopening comments is a procedural step and does not by itself weaken or strengthen any of the standards. No final decisions have been made on any of them.",
+  crosslinks:[]
+},
+{
+  id:"dol-ebsa-electronic-disclosure", agency:"DOL/EBSA", ruleType:"Proposed Rule",
+  title:"Electronic Disclosure Safe Harbor for Group Health Plans Under ERISA",
+  topic:"Labor Relations",
+  url:"https://www.federalregister.gov/documents/2026/07/23/2026-14917",
+  metaLine:"Proposed July 23, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"DOL is proposing a new safe harbor that would let group health plan administrators default to delivering required plan documents and notices electronically — by email or a web portal — instead of mailing paper copies by default. Participants would generally need a way to request paper copies or opt out of electronic delivery.",
+  why:"This affects how tens of millions of workers with employer health coverage receive important plan notices, which could mean fewer paper mailings but also a risk that some people miss notices sent electronically.",
+  supporters:"The administration and many employer groups argue electronic delivery is faster, cheaper, and matches how most people already manage their finances and benefits online.",
+  critics:"Consumer and worker advocates worry that defaulting to electronic delivery could cause some participants, especially those with limited internet access, to miss important notices about their health coverage.",
+  detail:"The proposal is open for public comment before DOL issues a final rule.",
+  crosslinks:[]
+},
+{
+  id:"dol-black-lung-self-insurers", agency:"DOL", ruleType:"Proposed Rule",
+  title:"Black Lung Benefits Act: Authorization of Coal Mine Self-Insurers",
+  topic:"Labor Relations",
+  url:"https://www.federalregister.gov/documents/2026/07/30/2026-15325",
+  metaLine:"Proposed July 30, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"DOL is proposing revisions to the rules governing how coal mine operators can qualify to 'self-insure' their obligations under the Black Lung Benefits Act — meaning they cover benefit payments themselves rather than buying insurance or posting a bond — including new financial requirements operators would need to meet.",
+  why:"Black lung benefits support coal miners disabled by lung disease; the financial strength of self-insured operators determines whether promised benefits will actually be there if a company runs into financial trouble.",
+  supporters:"DOL says updated financial requirements are needed to ensure self-insured coal operators can actually cover future black lung claims, protecting both miners and the federal Black Lung Disability Trust Fund from being left to cover shortfalls.",
+  critics:"Some coal operators may view stricter financial requirements as burdensome, while miner advocates want assurance the standards are strong enough to prevent underfunded self-insurance arrangements from failing miners.",
+  detail:"The proposal is open for public comment before DOL issues a final rule.",
+  crosslinks:[]
+},
+{
+  id:"opm-promoting-employee-accountability", agency:"OPM", ruleType:"Proposed Rule",
+  title:"Promoting Employee Accountability (Performance-Based Removals and Adverse Actions)",
+  topic:"Federal Workforce",
+  url:"https://www.federalregister.gov/documents/2026/07/02/2026-13445",
+  metaLine:"Proposed July 2, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"contested", statusLabel:"Proposed — Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"OPM and the Merit Systems Protection Board are proposing new regulations governing performance-based reduction-in-grade and removal actions, non-disciplinary separations, and other adverse actions against federal employees, along with how MSPB reviews agency decisions to discipline or remove workers. The stated goal is to make it easier for agencies to act on underperforming employees.",
+  why:"This affects the job security and due-process protections of career federal employees, changing how quickly and easily an agency can discipline, demote, or remove someone.",
+  supporters:"The administration argues current procedures make it too slow and difficult to address poor performance, and that streamlined accountability rules will improve government efficiency and service.",
+  critics:"Federal employee unions and civil-service advocates warn that weakening procedural protections could expose employees to political retaliation and arbitrary firings, undermining the nonpartisan civil service system.",
+  detail:"The proposal is open for public comment; significant pushback from federal employee unions is expected before any final rule is issued.",
+  crosslinks:[]
+},
+{
+  id:"opm-performance-appraisal-streamline", agency:"OPM", ruleType:"Final Rule",
+  title:"Streamlined Performance Appraisal Requirements for General Schedule and Prevailing Rate Employees",
+  topic:"Federal Workforce",
+  url:"https://www.federalregister.gov/documents/2026/07/07/2026-13715",
+  metaLine:"Published July 7, 2026 &nbsp;·&nbsp; In effect",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pass"}],
+  summary:"OPM finalized changes that streamline performance-management requirements for most federal employees outside the Senior Executive Service — General Schedule and prevailing-rate workers — eliminating some existing procedural steps agencies had to follow when conducting performance appraisals.",
+  why:"This changes the administrative process managers and employees go through for annual performance reviews, which can affect ratings, bonuses, and how performance problems are documented and addressed.",
+  supporters:"OPM says removing unnecessary procedural steps lets managers focus more on substantive performance feedback and less on paperwork, making the appraisal process more efficient for agencies and employees alike.",
+  critics:"Some employee representatives worry that fewer procedural requirements could reduce transparency and consistency in how performance ratings are determined across agencies.",
+  detail:"The rule is final and in effect; no legal challenge has been reported.",
+  crosslinks:[]
+},
+{
+  id:"opm-ugesp-removal", agency:"OPM", ruleType:"Final Rule",
+  title:"Removal of References to the Uniform Guidelines on Employee Selection Procedures",
+  topic:"Civil Rights",
+  url:"https://www.federalregister.gov/documents/2026/07/31/2026-15586",
+  metaLine:"Published July 31, 2026 &nbsp;·&nbsp; In effect (comment period open)",
+  status:"contested", statusLabel:"Final — Likely to Be Contested",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pending"}],
+  summary:"OPM is removing references to the Uniform Guidelines on Employee Selection Procedures (UGESP) — the longstanding federal standard agencies have used to assess whether hiring tests and other selection procedures have an unlawful disparate impact on protected groups — from federal civil service regulations. The change conforms OPM's rules to a broader shift by DOJ and EEOC away from disparate-impact-based enforcement.",
+  why:"UGESP has shaped how federal (and many private) employers validate hiring tests to avoid inadvertently screening out protected groups; removing references to it from federal personnel rules changes the standard OPM itself uses in federal hiring.",
+  supporters:"The administration argues UGESP reflects an outdated, disparate-impact-focused approach to civil-rights enforcement that goes beyond what the law requires, and that removing it simplifies federal hiring rules.",
+  critics:"Civil-rights and employment-law advocates warn that removing UGESP references strips out a widely used, practical framework for catching hiring practices that unintentionally disadvantage protected groups.",
+  detail:"This is an interim final rule that took effect on publication but remains open for public comment, which could still inform a further final version.",
+  crosslinks:[]
+},
+{
+  id:"fed-aml-cft-programs", agency:"Federal Reserve", ruleType:"Proposed Rule",
+  title:"Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT) Program Requirements",
+  topic:"Banking & Finance",
+  url:"https://www.federalregister.gov/documents/2026/07/09/2026-13919",
+  metaLine:"Proposed July 9, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"The Federal Reserve is proposing updated requirements for the anti-money-laundering and counter-terrorism-financing compliance programs that the banks it supervises must maintain, aimed at ensuring those programs are reasonably designed to prevent banks from being used to launder money or finance terrorism.",
+  why:"Strong AML/CFT programs at banks help law enforcement detect illicit finance; the specifics of what's required shape both bank compliance costs and how effectively suspicious activity gets flagged.",
+  supporters:"The Federal Reserve says updated requirements reflect current money-laundering and terrorism-financing risks and bring its rules in line with evolving standards from other regulators.",
+  critics:"Banking industry groups often raise concerns about the compliance costs of new AML/CFT requirements, while anti-financial-crime advocates watch to ensure the rules are strong enough to close real gaps.",
+  detail:"The proposal is open for public comment before the Federal Reserve issues a final rule.",
+  crosslinks:[]
+},
+{
+  id:"cfpb-mortgage-credit-access-rfi", agency:"CFPB", ruleType:"Proposed Rule",
+  title:"Request for Information: Promoting Access to Mortgage Credit",
+  topic:"Banking & Finance",
+  url:"https://www.federalregister.gov/documents/2026/07/09/2026-13834",
+  metaLine:"Proposed July 9, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"CFPB is asking the public for input on potential regulatory changes to reduce burdens on mortgage lenders and broaden access to mortgage credit, part of a broader review of its mortgage-lending rules. An RFI doesn't change any rule by itself; it's a step CFPB uses to gather information before deciding whether to propose actual rule changes.",
+  why:"Mortgage-lending rules affect how easy or hard it is for borrowers, especially those with less conventional financial profiles, to qualify for a home loan, so any resulting changes could reshape access to homeownership financing.",
+  supporters:"The administration and mortgage-industry groups argue current rules may unnecessarily restrict credit access for creditworthy borrowers and that easing them could expand homeownership opportunities.",
+  critics:"Consumer advocates caution that loosening mortgage-lending standards, if that's where this leads, risks repeating past mistakes that contributed to unaffordable loans and financial instability for borrowers.",
+  detail:"This is a request for public input, not a proposed rule; any actual regulatory changes would come later through their own rulemaking process.",
+  crosslinks:[]
+},
+{
+  id:"fhfa-fhlb-new-business-activities-repeal", agency:"FHFA", ruleType:"Proposed Rule",
+  title:"Repeal of Federal Home Loan Bank New Business Activities Regulation",
+  topic:"Banking & Finance",
+  url:"https://www.federalregister.gov/documents/2026/07/13/2026-14035",
+  metaLine:"Proposed July 13, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"FHFA is proposing to repeal its 'New Business Activities' regulation, which currently requires the Federal Home Loan Banks to notify FHFA and undergo review before launching new types of financial products or activities. Repealing it would let the Home Loan Banks move into new business lines with less upfront federal oversight.",
+  why:"The Federal Home Loan Banks are a major source of low-cost funding for mortgage lenders nationwide; how much oversight they face before expanding into new activities affects both their risk profile and the broader housing-finance system.",
+  supporters:"FHFA and the Home Loan Banks argue the current notification-and-review process is slow and unnecessary given other existing oversight, and that repeal lets the banks respond more nimbly to market needs.",
+  critics:"Some housing-finance watchdogs worry that removing upfront review of new business activities could let risks build up before regulators notice, especially given the Home Loan Banks' central role in mortgage funding.",
+  detail:"The proposal is open for public comment before FHFA issues a final rule.",
+  crosslinks:[]
+},
+{
+  id:"cftc-event-contracts-data-reporting", agency:"CFTC", ruleType:"Proposed Rule",
+  title:"Data Reporting Requirements for Certain Event Contracts",
+  topic:"Banking & Finance",
+  url:"https://www.federalregister.gov/documents/2026/07/01/2026-13239",
+  metaLine:"Proposed July 1, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"CFTC is proposing an alternate data-reporting framework for fully-collateralized 'event contracts' — a category that includes prediction markets where people trade on the outcome of real-world events like elections or economic data. The proposal would adjust what transaction and position data providers must report to the Commission.",
+  why:"Event-contract and prediction-market trading has grown rapidly and sits in a regulatory gray area; how CFTC requires this data to be reported affects the Commission's ability to monitor these markets for manipulation or excessive risk.",
+  supporters:"CFTC says a tailored reporting framework reflects the unique structure of fully-collateralized event contracts and improves the Commission's ability to oversee this fast-growing market without imposing reporting requirements designed for traditional futures.",
+  critics:"Some critics worry that adjusted reporting requirements for prediction markets could make it harder to detect problems in a market segment that already raises concerns about gambling-like speculation and market manipulation.",
+  detail:"The proposal is open for public comment before CFTC issues a final rule.",
+  crosslinks:[]
+},
+{
+  id:"cftc-uncleared-swaps-margin", agency:"CFTC", ruleType:"Final Rule",
+  title:"Margin Requirements for Uncleared Swaps: Swap Dealers and Major Swap Participants",
+  topic:"Banking & Finance",
+  url:"https://www.federalregister.gov/documents/2026/07/17/2026-14509",
+  metaLine:"Published July 17, 2026 &nbsp;·&nbsp; In effect",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pass"}],
+  summary:"CFTC finalized changes to its margin (collateral) requirements for uncleared swaps handled by swap dealers and major swap participants that aren't otherwise subject to a banking regulator's margin rules. The rule revises the definition of 'margin affiliate,' which determines which related entities are treated as connected for purposes of calculating required collateral.",
+  why:"Margin requirements on swaps act as a financial cushion meant to prevent one firm's default from cascading through the financial system, so how the rules define related-party relationships affects how much collateral firms actually have to post.",
+  supporters:"CFTC describes the revised definition as a technical clarification that better reflects how firms are actually structured, reducing unnecessary compliance complexity without weakening the underlying margin protections.",
+  critics:"Some financial-stability advocates watch changes to derivatives margin definitions closely, since narrower affiliate definitions could in some cases reduce the collateral cushion available if a firm runs into trouble.",
+  detail:"The rule is final and in effect; no legal challenge has been reported.",
+  crosslinks:[]
+},
+{
+  id:"cftc-large-trader-reporting-sunset", agency:"CFTC", ruleType:"Final Rule",
+  title:"Order Sunsetting Large Trader Reporting Requirements for Physical Commodity Swaps",
+  topic:"Banking & Finance",
+  url:"https://www.federalregister.gov/documents/2026/07/21/2026-14710",
+  metaLine:"Published July 21, 2026 &nbsp;·&nbsp; In effect",
+  status:"on-track", statusLabel:"Final — In Effect",
+  stages:[{name:"Proposed",state:"pass"},{name:"Final Rule",state:"pass"},{name:"Effective",state:"pass"},{name:"Challenged in Court",state:"pass"}],
+  summary:"CFTC issued an order ending certain large-trader reporting requirements for physical commodity swaps under Part 20 of its regulations. The Commission determined that this particular reporting requirement is no longer necessary, based on its review of the data collected and other reporting mechanisms already in place.",
+  why:"Large-trader reporting helps regulators spot concentrated positions that could affect commodity markets like oil or agricultural futures; ending a reporting requirement means less visibility through this particular channel, though other CFTC reporting rules remain in place.",
+  supporters:"CFTC says the requirement had become duplicative of other data it already collects, and sunsetting it reduces reporting burden on market participants without a meaningful loss of oversight.",
+  critics:"Some market-oversight advocates are cautious about removing any large-trader visibility, particularly in physical commodity markets that can affect prices for goods like food and energy.",
+  detail:"The order is final and in effect; no legal challenge has been reported.",
+  crosslinks:[]
+},
+{
+  id:"sec-regulation-e-delivery", agency:"SEC", ruleType:"Proposed Rule",
+  title:"Regulation E-Delivery: Electronic Delivery of Information Under the Federal Securities Laws",
+  topic:"Banking & Finance",
+  url:"https://www.federalregister.gov/documents/2026/07/21/2026-14679",
+  metaLine:"Proposed July 21, 2026 &nbsp;·&nbsp; Comment period open",
+  status:"too-early", statusLabel:"Proposed — Comment Period Open",
+  stages:[{name:"Proposed",state:"pass"},{name:"Comment Period",state:"pass"},{name:"Final Rule",state:"pending"},{name:"Effective",state:"pending"}],
+  summary:"SEC is proposing Regulation E-Delivery, which would let covered entities — such as broker-dealers, investment advisers, and funds — deliver required disclosures to investors electronically by default, rather than needing the investor's affirmative consent first to go paperless. Investors would generally need a way to opt into paper delivery instead.",
+  why:"Millions of investors receive required disclosures like account statements and fund prospectuses; switching the default from paper to electronic delivery changes how easily people actually see this information, especially those less comfortable online.",
+  supporters:"The SEC and much of the financial industry argue electronic delivery is faster, cheaper, more environmentally friendly, and matches how most investors already interact with their accounts.",
+  critics:"Investor advocates worry that flipping the default to electronic delivery without upfront consent could mean some investors, particularly older or less tech-savvy ones, miss important disclosures about their investments.",
+  detail:"The proposal is open for public comment before the SEC issues a final rule.",
+  crosslinks:[]
+}
 ];
 
 function agencyRuleCardHtml(a, idx){
@@ -1640,7 +2380,7 @@ const statePushback = [
     supporters:"The administration says the clause simply enforces existing civil-rights law against discriminatory practices dressed up as diversity programs.",
     critics:"The states argue the clause's vague definitions could be read to prohibit lawful diversity outreach along with genuine discrimination, and that agencies skipped the public-comment process required before adding contract-wide requirements like this.",
     whereStands:"Filed June 10, 2026 in the U.S. District Court for the District of Maryland; pending.",
-    detail:"",
+    detail:"As of early August 2026, no preliminary injunction motion has been filed and no ruling has issued. The FAR Council's July 24, 2026 deadline for agencies to modify existing contracts under the clause has already passed without the court intervening.",
     crosslinks:[{label:"EO 14398 — Addressing DEI Discrimination by Federal Contractors →", eo:"14398"},{label:"See the FAR Council's rule in Agency Rules →", view:"agencyrules", elId:"agency-far-dei-clause"}]
   },
   {
@@ -1655,8 +2395,68 @@ const statePushback = [
     supporters:"The administration and TotalEnergies frame the cancellation as a mutually agreed business deal, not a continuation of the freeze the court vacated.",
     critics:"The suing states argue the deal produces the exact same outcome — killing the lease — using a different legal mechanism, and should be treated as unlawful for the same reasons the freeze was.",
     whereStands:"Filed June 2, 2026; pending in federal court.",
-    detail:"",
+    detail:"No ruling has issued as of early August 2026. The administration appears to be pursuing similar buyout deals on other offshore wind leases since this suit was filed, which could invite further state legal challenges.",
     crosslinks:[{label:"See the permitting freeze in Agency Rules →", view:"agencyrules", elId:"agency-boem-offshore-wind"}]
+  },
+  {
+    id:"epa-endangerment-suit", plaintiff:"25 States, Pennsylvania's Governor & Dozens of Cities",
+    title:"States & Cities v. EPA — Greenhouse Gas Endangerment Finding Rescission",
+    topic:"Energy & Environment",
+    url:"https://www.courthousenews.com/states-shred-epa-rollback-of-key-environmental-protection/",
+    metaLine:"Petitions filed starting February 18, 2026 &nbsp;·&nbsp; U.S. Court of Appeals for the D.C. Circuit",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"A coalition of 25 state attorneys general, the Governor of Pennsylvania, and dozens of cities and counties petitioned the D.C. Circuit to review EPA's rescission of the 2009 Greenhouse Gas Endangerment Finding, EPA's core legal basis for regulating greenhouse gases under the Clean Air Act.",
+    why:"This is the direct legal challenge to the Agency Rules item on the same rescission — and the case has been stuck on procedural motions for months, illustrating how slowly even a high-stakes challenge can move through the courts.",
+    supporters:"EPA and the administration argue the original finding was regulatory overreach and defend the rescission as a lawful policy choice within the agency's discretion.",
+    critics:"The petitioning states argue EPA ignored the scientific record in reversing a finding that reflects settled climate science, and have moved to force EPA to complete a fuller administrative record of its own reasoning.",
+    whereStands:"Petitions for review filed starting February 18, 2026; still pending with no merits briefing schedule set as of early August 2026.",
+    detail:"As of a July 21, 2026 docket update, the D.C. Circuit had only set deadlines for procedural motions, not a merits schedule. Two motions filed May 20, 2026 — a stay request and a motion to complete EPA's administrative record — remained undecided, with the government's opposition filed June 12 and petitioners' reply filed June 29. No ruling has issued on either motion.",
+    crosslinks:[{label:"See the EPA rescission in Agency Rules →", view:"agencyrules", elId:"agency-epa-endangerment"}]
+  },
+  {
+    id:"section301-tariff-suit", plaintiff:"25 States & 2 Governors",
+    title:"States v. Administration — New Section 301 Tariffs",
+    topic:"Trade & Commerce",
+    url:"https://ag.ny.gov/press-release/2026/attorney-general-james-and-governor-hochul-announce-lawsuit-against-trump",
+    metaLine:"Filed August 3, 2026 &nbsp;·&nbsp; U.S. Court of International Trade",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"A 25-state coalition, led by New York AG Letitia James and joined by the governors of Kentucky and Pennsylvania, sued in the Court of International Trade over new tariffs the administration imposed in late July 2026 on the EU and 59 other trading partners, using Section 301 of the Trade Act rather than the IEEPA authority the Supreme Court struck down in February.",
+    why:"This tests whether the administration can achieve, through a different statute, largely the same tariff regime the Supreme Court already ruled it couldn't impose under IEEPA — a direct sequel to that earlier case.",
+    supporters:"The administration frames the new tariffs as a lawful response to a completed Section 301 investigation into unfair trade practices, a statute Congress did give the President tariff authority under.",
+    critics:"The suing states argue the underlying Section 301 investigation was rushed — completed in under three months versus the usual 8 to 12 — making it pretextual, and that the tariffs amount to an unlawful attempt to revive the same policy the Court already struck down.",
+    whereStands:"Filed August 3, 2026; newly filed and still pending, with no ruling yet.",
+    detail:"This suit follows directly from the Learning Resources/V.O.S. Selections ruling — see that case in the Courts tab for the underlying legal history.",
+    crosslinks:[{label:"See Learning Resources v. Trump in Courts →", view:"courts", elId:"case-vos-selections"}]
+  },
+  {
+    id:"dhs-election-funding-suit", plaintiff:"24 States & 2 Governors",
+    title:"States v. DHS/FEMA — Election-Related Grant Funding Conditions",
+    topic:"Elections",
+    url:"https://www.ag.state.mn.us/Office/Communications/2026/07/23_Disaster-Relief.asp",
+    metaLine:"Filed July 23, 2026 &nbsp;·&nbsp; Federal court",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"A 24-state coalition led by Minnesota AG Keith Ellison sued over new 2026 Homeland Security Grant Program conditions that would require states to switch to paper ballots, run 5% manual audits, share full voter lists with DHS, and use DHS's SAVE system to verify every voter's and poll worker's citizenship — or lose 20% of counterterrorism and disaster-relief grant funding.",
+    why:"This is the third suit in an ongoing fight over the administration using disaster-relief and security grant money as leverage on unrelated election-administration rules; the same coalition already won two earlier rulings against similar tactics.",
+    supporters:"DHS frames the conditions as reasonable safeguards to ensure election security and integrity in exchange for federal grant dollars.",
+    critics:"The states argue tying disaster-relief and counterterrorism funding to unrelated election-administration mandates is coercive and exceeds DHS's authority over how states run their own elections.",
+    whereStands:"Filed July 23, 2026; newly filed and still pending.",
+    detail:"Minnesota alone stands to lose an estimated $22.5 million in funding if it doesn't comply. The same coalition previously won rulings against similar DHS/FEMA funding-condition tactics in September 2025 and May 2026.",
+    crosslinks:[]
+  },
+  {
+    id:"aca-2027-rule-suit", plaintiff:"21 States & Pennsylvania's Governor",
+    title:"States v. HHS/CMS — 2027 ACA Marketplace Rule",
+    topic:"Public Health",
+    url:"https://www.modernhealthcare.com/legal/mh-aca-rule-lawsuit-california-bonta-new-jersey-davenport/",
+    metaLine:"Filed July 31, 2026 &nbsp;·&nbsp; U.S. District Court, Northern District of California",
+    status:"pending", statusLabel:"Pending in Federal Court",
+    summary:"A 21-state coalition led by California AG Rob Bonta sued over a new HHS/CMS rule setting 2027 Affordable Care Act marketplace standards, which by HHS's own estimate would cause roughly 2 million people to lose coverage in 2027 and 5 million by 2030.",
+    why:"This is a direct fight over the ACA marketplace rules that determine who can enroll and stay enrolled in subsidized health coverage — with the government's own numbers as the centerpiece of the states' case.",
+    supporters:"HHS frames the new standards as necessary program-integrity measures to reduce improper enrollments and marketplace fraud.",
+    critics:"The suing states argue the rule's own projected coverage losses show it goes well beyond fraud prevention and will push millions of eligible people off marketplace coverage.",
+    whereStands:"Filed July 31, 2026; newly filed and still pending.",
+    detail:"",
+    crosslinks:[]
   }
 ];
 
@@ -1708,7 +2508,7 @@ function renderStatePushback(){
 // ---- About ----
 function renderAboutTabsGrid(){
   const items = [
-    {view:'feed', name:'Latest Orders', desc:'The 10 most recent executive orders, with full plain-language breakdowns and implementation tracking.', count: orders.length + ' orders'},
+    {view:'feed', name:'Latest Orders', desc:'The 13 most recent executive orders, with full plain-language breakdowns and implementation tracking.', count: orders.length + ' orders'},
     {view:'timeline', name:'Timeline', desc:"Every executive order signed since January 2026, in one interactive scrubber.", count: timelineOrders.length + ' orders'},
     {view:'topics', name:'Topics', desc:"All executive-order categories, sorted by how active they've been.", count: Object.keys(TOPIC_BLURBS).length + ' categories'},
     {view:'bills', name:'Bills', desc:'Where major bills from the 119th Congress actually stand.', count: bills.length + ' bills'},
